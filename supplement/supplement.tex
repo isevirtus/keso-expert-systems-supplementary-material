@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,graphicx}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\KESO}{\textsc{KESO}}
+\newcommand{\replpkg}{\href{https://github.com/isevirtus/keso-expert-systems-supplementary-material}{supplementary material}}
+\newcommand{\vTwoBaselines}{\href{https://github.com/isevirtus/stfp-thesis-replication-package/blob/b517b544c845d37dc5a3f2aa82f33623328e1220/06_baselines_algoritmicos/05_RQ4_Algorithmic_Baselines.xlsx}{V2 baseline workbook}}
+\newcommand{\milpFormulation}{\href{https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/0f35a500da440d6c66f4d1cd1a849f59e296a8e6/STFP_MILP_Formulation.pdf}{mathematical formulation}}
+\newcommand{\historicalProfiles}{\href{https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/0f35a500da440d6c66f4d1cd1a849f59e296a8e6/09_Historical_Profile_Availability.csv}{historical-profile manifest}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+
+
+\title{Supplementary Material: Knowledge Engineering for Search and Optimization}
+\author{Felipe Cunha and coauthors}
+\date{Expert Systems edition, version 1.0.0}
+\begin{document}
+\maketitle
+This supplement accompanies the article \emph{Knowledge Engineering for Search and Optimization: From Expert Knowledge to Executable and Revisable Models}. Section~S1 specifies the industrial model, inputs, piecewise rules, and execution settings. Section~S2 reports the extended evaluation design, protocols, and results. Section~S3 maps the released artifacts and distinguishes analysis reproduction from regeneration of experiments. V1 and V2 refer to knowledge-policy versions, not merely software versions. The public package preserves their evidence separately.
+\tableofcontents
+\newpage
+\section{STFP Model and Execution Details}
+\label{sec:instance}
+The STFP instantiation selects one fixed-size team for a target project using technology coverage and prior collaboration. It follows the \KESO{} lifecycle from scope and semantic elicitation (phases~1--2), through problem specification (phase~3) and executable representations (phase~4), to search and practitioner review (phase~5). The problem specifies feasible teams and their preferred properties; evaluators and mathematical formulations make it executable; the GA and MILP solver search for solutions.
+
+\subsection{Scope, elicitation, and input data}
+\label{sec:stfp-scope}
+VIRTUS is a research, development, and innovation center affiliated with the Federal University of Campina Grande, Brazil. Its recent organizational characterization describes approximately 50 projects annually, typical teams of four to nine developers, and projects ranging from three months to more than three years. Staffing combines project-specific technical needs and prior collaboration. The participating expert had at least 25 years of team-formation and allocation experience and consulted other managers in organizational decisions; the study nevertheless elicited and validated one expert's modeled policy, not a multi-expert consensus. The modeled decision concerns one project at a time; availability, workload, and interpersonal preferences remain outside the scoring policy.
+
+The research program included six workshops during 2021--2026, one divided into four sessions, yielding nine sessions. Activities covered scope and privacy, prototype review, detailed knowledge elicitation, and expert-provided team rankings for BN assessment. Concrete-team review prompted refinement, followed by a second blinded review; a separate 14-item questionnaire elicited further judgments about collaboration assumptions. The staffing expert supplied domain judgments and reviewed recommendations as the decision owner. Researchers performed the knowledge-engineering and implementation work: facilitating elicitation, formalizing the problem, constructing representations, configuring search algorithms, and analyzing their behavior.
+
+Data preparation integrated an October 2025 organizational snapshot with 36 activity reports from 2022--2025. Integration yielded 758 profiles; requiring classified technical information and a linked project retained 512, and exclusion of two report-only profiles without matching collaboration-graph identifiers produced the 510-candidate pool, $B_0$. Its induced collaboration graph contains 9,685 edges. The separate V1 fidelity experiment used an intermediate 192-profile pool. The 1,000-candidate pool, $B_1$, is an enlarged experimental setting, not a claim that VIRTUS employs 1,000 eligible developers.
+
+GPT-4o-mini \cite{openai2024gpt4omini} assisted report extraction and technical-label classification. Human review recorded 1,621 accepted labels, one correction, and two labels flagged for further review among 1,624 outputs. The resulting vocabulary contains 253 concepts: 16 application domains, 214 ecosystem technologies, and 23 programming languages. This review is a data-preparation control, not an independent estimate of model accuracy. Personnel profiles and original reports remain restricted; Section~\ref{sec:reproduction} states the resulting inference and reproduction boundaries.
+
+\subsection{Problem specification and knowledge versions}
+\label{sec:stfp-problem}
+The semantic specification from phase~2 supplies the constructs formalized in phase~3. We define the eight constructs and describe their operational uses in Table~\ref{tab:semantics}. Each received a verbal definition and five ordinal assessment levels, from Very Low to Very High, with 40 state characteristics and 40 worked state examples in total. These levels describe adequacy assessments; the underlying domain, technology, and language labels remain categorical. The construct name \emph{technical adequacy} ($AT$) is retained, but its operational measure covers specified domains and technologies, not technical skills generally. Six constructs affect the operational model. The objective success factor and subjective leadership factor were parameterized in an experimental branch and excluded from the operational collaboration graph.
+
+\begin{table}[!htbp]
+\centering
+\caption{Semantic scope and operational disposition of the elicited constructs. Coverage and co-participation are proxies, not exhaustive measurements of the broader constructs.}
+\label{tab:semantics}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}YY@{}}
+\toprule
+Construct & Intended meaning & Operational disposition \\
+\midrule
+Domain adequacy ($DA$) & Knowledge of the application domain & Domain-requirement coverage score \\
+Ecosystem adequacy ($ED$) & Knowledge of frameworks, tools, and technologies & Ecosystem-requirement coverage score \\
+Language adequacy ($LP$) & Relevant programming-language knowledge & Language-requirement coverage score \\
+Technical adequacy ($AT$) & Ability to meet technical demands & Weighted $DA$, $ED$, $LP$ aggregation \\
+Collaboration adequacy ($AC$) & Intended to reflect effective joint work, trust, and cohesion & Proxy from shared-project counts, transformation, and pair aggregation \\
+Overall adequacy ($AE$) & Balance of technical and collaboration fit & Bottleneck-sensitive aggregation \\
+Objective success factor ($OSF$) & Evidence concerning prior outcomes & Experimental branch; not operational \\
+Subjective leadership factor ($SLF$) & Leadership/teamwork judgment & Experimental branch; not operational \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Phase~3 specifies a fixed-size team satisfying mandatory requirements and maximizing overall adequacy under the chosen policy version. Let $D$ be the candidate set, $x_i\in\{0,1\}$ indicate whether developer $i$ is selected, and $k$ be the required team size. The profiles, requirement priorities, and collaboration graph are inputs; team adequacy is derived from the selected members. Within each technical dimension, requirements are classified as Must (mandatory), Should (desirable), or Could (optional). Feasible teams satisfy $\sum_{i\in D}x_i=k$ and cover every Must requirement: if $a_{ir}$ indicates whether developer $i$ covers requirement $r$, then $\sum_i a_{ir}x_i\geq1$ for every Must $r$. Should and Could requirements influence preferences, not feasibility. This distinction prevents high collaboration from compensating for an unmet mandatory technology.
+
+Let \(T(x)=\{i\in D:x_i=1\}\) be the team induced by the selection variables, let \(\mathcal{R}_M\) be the set of Must requirements, and let \(v\in\{1,2\}\) identify the scoring-policy version. The core optimization problem is
+
+\begin{equation}
+\begin{aligned}
+\max_{x}\quad & AE_v(T(x))\\
+\text{s.t.}\quad
+& \sum_{i\in D}x_i = k,\\
+& \sum_{i\in D}a_{ir}x_i \geq 1
+&& \forall r\in\mathcal{R}_M,\\
+& x_i\in\{0,1\}
+&& \forall i\in D.
+\end{aligned}
+\label{eq:stfp-core}
+\end{equation}
+
+This formulation separates the selection and feasibility conditions from the version-specific definition of \(AE_v\). It is nonlinear because the score contains coverage indicators, pair-selection products, clamping, and minimum--maximum aggregation. The following equations define these score components. Section~\ref{sec:stfp-representations} explains how they are represented for the MILP solver.
+
+The refined V2 problem retains these feasibility conditions and revises how feasible teams are scored. The following equations specify its arithmetic objective, with V1 expressions included to explain the refinement. For each nonempty class, $c_M,c_S,c_C$ are the fractions covered by at least one team member. The cumulative fraction $r_M^{(j)}$ measures Must requirements covered by at least $j$ members, representing redundancy. The mapping from these fractions to a dimension score depends on the policy version. When at least two priority classes are active, the V2 dimension score is
+\begin{equation}
+\begin{split}
+g_2=\rho_M\operatorname{clamp}_{[0,1]}(&b+w_Mc_M+w_{2M}r_M^{(2)}
++w_{3M}r_M^{(3)}+w_{4M}r_M^{(4)}\\
+&+w_Sc_Mc_S+w_Cc_Mc_C),
+\end{split}
+\label{eq:priority}
+\end{equation}
+where $b=0$ and clamping truncates values to $[0,1]$. The multiplier uses a floor $\eta\in[0,1]$: $\rho_M=\max(\eta,c_M)$ when Must requirements exist and $\rho_M=1$ otherwise. It is one for every feasible team because feasibility requires full Must coverage. Section~\ref{sec:rq1} gives the remaining weights. An absent Must class has neutral coverage $c_M=1$ and zero redundancy, while absent Should or Could classes contribute zero.
+
+With exactly one active priority class, coverage $c$ and redundancy $r^{(2)}$ refer to that class, and its score is $\operatorname{clamp}_{[0,1]}(-1/3+c/6+7r^{(2)}/6)$. A dimension without requirements receives a constant $\mu_{\mathrm{neutral}}\in[0,1]$. The accompanying \milpFormulation{} details these branches and their linearization. It leaves $\eta$ and $\mu_{\mathrm{neutral}}$ symbolic; independently regenerating every boundary case therefore also requires their implementation values.
+In the arithmetic representations, the technical and overall scores are
+\begin{align}
+AT_v(T)&=\frac{3DA_v(T)+ED_v(T)+5LP_v(T)}{9},\label{eq:at}\\
+AE_v(T)&=\frac{5\min(AT_v(T),AC_v(T))+\max(AT_v(T),AC_v(T))}{6}.\label{eq:ae}
+\end{align}
+The refined STFP maximizes $AE_2$ over feasible teams $T$. These aggregation equations also describe the V1 arithmetic surrogate, which approximates the BN rather than defining its inference exactly. The 3:1:5 technical weights were elicited from the expert. The 5:1 aggregation was selected by calibration of the V1 surrogate against the BN and retained in V2; it was not independently elicited as the preferred V2 trade-off.
+
+For collaboration, an expert-elicited transformation increases to a peak at four shared projects and decreases thereafter. This models the expert's view that recurring collaboration initially benefits engagement and knowledge exchange, whereas excessive familiarity may create a comfort plateau and reduce critical assessment among team members. The peak at four is a context-specific policy parameter, not an empirically estimated performance threshold. The normalized values are discretized into five equal-width tiers at thresholds 0.2, 0.4, 0.6, and 0.8. Let $p_q(T)$ be the fraction of the team's $\binom{k}{2}$ pairs in tier $q$. Then $AC_1(T)=\sum_q z_qp_q(T)$, with centroids $z=(0.1,0.3,0.5,0.7,0.9)$. Shared-project counts measure co-participation; they do not establish whether collaboration was successful.
+
+V2 applies
+\begin{equation}
+AC_2=0.5+0.5(AC_1-0.5),
+\label{eq:ac}
+\end{equation}
+which preserves ordering and the midpoint 0.5 while halving deviations from that midpoint. The factor 0.5 was a sensitivity choice, not a parameter fitted to the original preference cases. The no-history value consequently changes from 0.3 to 0.4; neither is the neutral point 0.5. V2 also changes requirement-priority composition, detailed in Section~\ref{sec:rq1}. Both changes revise the knowledge specification $\mathcal{K}_v$, rather than the search algorithm.
+
+For an illustrative arithmetic calculation, not an observed team, hold $AT=0.7$ and let $AC_1=0.3$. Equation~\ref{eq:ae} gives $AE_1=0.3667$. Equation~\ref{eq:ac} yields $AC_2=0.4$ and hence $AE_2=0.45$. This difference follows from the rescaling alone. It does not indicate improved search or better team performance.
+
+\subsection{Executable representations}
+\label{sec:stfp-representations}
+Phase~4 produced executable evaluators and a solver-ready formulation. The V1 BN served as the reference evaluator, returning a five-state adequacy distribution whose expected value was used for score comparisons. The V1 arithmetic surrogate approximated those scores to reduce evaluation cost. The V2 arithmetic evaluator implements the refined policy. Its revised priority and collaboration rules are knowledge changes, independent of the choice to use an arithmetic rather than a BN representation. The V1 BN remains the reference only for the V1 fidelity experiment; V2 is assessed separately.
+
+For a fixed arithmetic policy version, the evaluator and MILP formulation target the same feasible teams and objective. Their implementations differ: the evaluator computes a candidate's score, while the formulation encodes the problem for a solver.
+
+The compact problem in Equation~\ref{eq:stfp-core} is nonlinear because its objective contains logical coverage conditions, pair-selection products, clamping, and minimum--maximum terms. The solver-ready MILP linearizes these elements through auxiliary variables and constraints. The reported implementation handles the bottleneck-sensitive mixed minimum--maximum (MIXMINMAX) objective in Equation~\ref{eq:ae} through two subproblems: \(AT\leq AC\), with objective \((5AT+AC)/6\), and \(AC\leq AT\), with objective \((5AC+AT)/6\). Their feasible regions jointly cover the original domain. The complete variables, constraints, and linearizations, including the explicit lower-clamp branch required by the single-priority expression, are provided in the \milpFormulation{}. That encoding correction is distinct from the V1--V2 knowledge revision and does not change the teams or scores of the 12 controlled size-four benchmark instances.
+
+The reported experiments used this two-subproblem implementation. Algebraically, Equation~\ref{eq:ae} also equals $\min\{(5AT+AC)/6,(AT+5AC)/6\}$. Once the component scores are faithfully encoded, a single formulation could maximize $z$ subject to $6z\leq5AT+AC$ and $6z\leq AT+5AC$. This alternative has not been benchmarked here; no runtime or certification result is attributed to it.
+
+Implementation checks correspond to gate G3: direct rescoring compares the objectives returned by the MILP solver with the arithmetic evaluator on the 12 controlled size-four benchmark profiles (Section~\ref{sec:rq3}). This checks selected solutions, not equivalence over every admissible input. The \replpkg{} provides configuration summaries and output-analysis procedures, but not the complete version-matched optimization pipeline.
+
+\subsection{Search, recommendation review, and refinement}
+\label{sec:stfp-search}
+Phase~5 searches for feasible teams. In the GA path, a team is encoded as distinct developer identifiers, with unordered membership defining its phenotype and the same selection decisions as the binary variables $x_i$. Infeasible individuals receive $-1$, and feasible individuals receive $AE_v$. Convex Combination Crossover (CCC) was retained after an operator comparison, without establishing its general superiority \cite{cunha2025genetic}. Reduced-budget adaptive racing over 205 pre-2025 projects, chronologically split into 144 training, 31 validation, and 30 held-out test cases, selected population 150, crossover probability one, mutation 0.005, three elites, at most 200 generations, and termination after 20 stagnant generations. The sixteen 2025 evaluation cases were excluded from calibration.
+
+The selected configuration outperformed the preliminary baseline in 28 of 30 held-out projects. Mutation 0.005 was the lowest tested value and is not claimed to be globally optimal. Selecting distinct parents from the top 50\% and using improvement threshold $10^{-4}$ were fixed implementation choices rather than calibrated parameters. Repair enforces distinctness and feasibility, while sorted-team keys support caching. These settings are experimental choices, not requirements of \KESO{} \cite{eiben2003introduction}; the V1 runtime benchmark uses a separate fixed-call configuration (Section~\ref{sec:rq2}).
+
+In the MILP path, the solver solves the two ordering subproblems and compares their returned objective values. In the controlled benchmark, a global optimality certificate was recorded only when both branches reached optimal status. A time-limited run can instead return a feasible incumbent without a global certificate. The MILP solver is a possible decision engine as well as a reference for the GA; the GA searches through evaluator calls without guaranteeing optimality. Section~\ref{sec:rq3} examines their context-dependent trade-offs, including the full best-of-30 GA selection budget.
+
+Gate G4 is instantiated by the staffing expert's review of concrete recommendations, including blinded team comparisons. Disagreements prompted revisions to requirement-priority composition and collaboration scaling, returning to the problem specification in phase~3. The revised V2 rules then guided updated representations and new GA searches, followed by a second blinded review. Section~\ref{sec:rq1} reports this refinement and revalidation; the evaluator and solver analyses answer separate questions about implementation fidelity and search behavior.
+
+\section{Evaluation Protocols and Detailed Results}
+\label{sec:evaluation}
+The evaluation examines three parts of \KESO{}: knowledge refinement (RQ1), evaluator representation (RQ2), and search-algorithm choice (RQ3). RQ1 traces V1 diagnosis, V2 refinement and practitioner revalidation, followed by V2 scoring sensitivity. RQ2 compares the V1 BN with its surrogate; these fidelity and timing results do not validate V2. RQ3 compares GA and MILP solver behavior under the V2 arithmetic objective. We map each evaluation question to its corresponding evidence in Table~\ref{tab:design}. Analyses are descriptive; generated scenarios and repeated configurations are not independent organizational projects.
+
+\begin{table}[!htbp]
+\centering
+\caption{Evaluation design. Separate corpora answer separate questions; their observations are not pooled as independent instances.}
+\label{tab:design}
+\small
+\begin{tabularx}{\textwidth}{@{}p{1cm}>{\raggedright\arraybackslash}p{2.45cm}YY@{}}
+\toprule
+RQ & Target/version & Material and unit & Main measures \\
+\midrule
+1 & V1--V2 knowledge refinement & Eight constructs; six calibration scenarios/14 relations; two practitioner-review rounds & Semantic traces, diagnosed changes, preference-order coverage, revalidation judgments \\
+1 & V2 objective comparison & 16 reconstructed cases; 30 runs for each GA condition in each case & Selection by each GA's objective; subsequent common-scale scores \\
+1 & V2 aggregation sensitivity & 960 existing GA records, 16 projects; fixed V2 $AT$ and $AC$ & Rank correlation, top-list overlap, weight sensitivity \\
+2 & V1 BN--surrogate fidelity & 26,250 generated scenarios; 1,200 teams across six profiles & Score/distribution error, ranks, selections, regret \\
+2 & V1 evaluation cost & Five profiles, four conditions, five rounds; 210 calls/round & Paired execution times \\
+3 & V2 search and certification & $B_0$: 12 projects at $k=4$ and 84 larger-team configurations; $B_1$: 12 at $k=4$ & Certification, best-of-30 agreement, dispersion, feasibility, runtime \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{RQ1: Making knowledge and refinement inspectable}
+\label{sec:rq1}
+RQ1 examines what elicitation made explicit, how recommendation review changed the policy, and how scoring choices affected rankings. The semantic audit found definitions, five-state anchors, and worked examples for all eight constructs, implementation traces for six, and exclusion records for two. The V1 BN and its surrogate preserved the five relations $DA,ED,LP\rightarrow AT$ and $AT,AC\rightarrow AE$ through different numerical implementations. These records make the modeled concepts and their operational use inspectable; they establish documentation coverage, rather than exhaustiveness of the variables or agreement among independent assessors.
+
+The next step was to examine whether recommendations reflected the expert's judgments. In the initial V1 review, the expert accepted 12 of 16 GA recommendations unchanged or with small changes, yet comparative judgments exposed disagreements with the score. These disagreements prompted revisions to requirement-priority composition and collaboration scaling. We map the resulting knowledge decisions to their executable representations in Table~\ref{tab:refinement}. The 12/16 result concerns initial acceptability; V2 revalidation is reported separately below.
+
+\begin{table}[!htbp]
+\centering
+\caption{Examples of the knowledge-to-execution refinement trace. Reported calibration coverage is aggregate evidence, not an independent held-out policy test.}
+\label{tab:refinement}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.05cm}YYY@{}}
+\toprule
+Issue & Knowledge decision & Execution impact & Check or remaining boundary \\
+\midrule
+Ambiguous ``Desktop'' & Distinguish standalone and client meanings & Technical vocabulary and profile coding & Explicit definitions and examples \\
+Should--Could interaction & Separate optional-priority contributions; revise Must redundancy & Coverage rule, evaluator, MILP terms & Original preference relations: 13/14 to 14/14 \\
+AC scale & Compress around 0.5, preserving order & Pair aggregation, objective coefficients, explanations & Distances halved; GA/MILP evaluated under V2 \\
+Broad collaboration construct & Retain co-participation as an explicit proxy & Operational graph excludes $OSF$/$SLF$ & Outcome and interpersonal validity not established \\
+Follow-up challenges & Review collaboration peak and history-specific floor & Evaluated V2 retained pending further validation & Further elicitation and version-matched tests required \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Diagnosing V1 and specifying V2}
+One diagnosis concerned how desirable and optional requirements interacted. In the V1 arithmetic evaluator, the multi-priority expression was
+\begin{equation}
+\begin{split}
+v_1={}&0.071429c_M+0.428571r_M^{(2)}\\
+&+0.357143c_Mc_S+0.5c_Mc_C(1-c_S).
+\end{split}
+\label{eq:v1priority}
+\end{equation}
+The Should--Could coupling allowed greater Should coverage to reduce the dimension score. For an illustrative boundary case, set $c_M=c_C=1$ and $r_M^{(2)}=0$: increasing $c_S$ from zero to one decreases $v_1$ from 0.571429 to 0.428572. Clamping and the Must multiplier leave both values unchanged. This example diagnoses a property of the rule; it does not describe an observed team.
+
+V2 removes that coupling and separates the terms as in Equation~\ref{eq:priority}, with $w_M=0$, $w_{2M}=0.4120879121$, $w_{3M}=0.2582417582$, $w_{4M}=0$, and $w_S=w_C=0.2307692308$. For fixed Must coverage and redundancy, the pre-clamp derivative with respect to $c_S$ is $w_Sc_M\geq0$; clamping and the fixed nonnegative multiplier preserve nondecreasing order. This directly checks an intended property of the revised policy without claiming exhaustive implementation verification.
+
+Recalibration reused the original six requirement-priority scenarios and their 14 elicited order relations. The revised rule satisfied 14/14 relations, compared with 13/14 previously, although numerical fitting error increased. This improves agreement with the calibration orderings; it is not independent validation or a uniformly better numerical fit. Concrete-team choices were not calibration targets. V2 also compressed collaboration scores as specified in Equation~\ref{eq:ac}; the subsequent review assessed the combined refinements rather than isolating their individual effects.
+
+\paragraph{Practitioner revalidation of V2}
+The second review examined recommendations generated under the refined policy in 16 retrospective project cases. Requirements were reconstructed from historical members with available profiles: technologies present in all such profiles became Must, those in 50--99\% became Should, and other observed technologies became Could. Missing members were excluded from the denominator. These requirements are retrospective proxies, rather than contemporaneous specifications; the \historicalProfiles{} records official and available roster sizes.
+
+The same expert judged 40 cards concealing method provenance and scores. Each paired a refined calibrated-GA team with an alternative: 16 LLM-generated teams, 12 historical teams, or 12 uniform-GA teams using simple-mean scoring. These alternatives provided contrasting recommendations for policy review. The V2 teams were newly generated; comparator rosters were reused with new blind codes and A/B positions. Four historical comparisons were omitted because their rosters coincided with LLM rosters; the earlier 12-case uniform-GA subset was retained. Each GA's representative was its best valid run among 30 seeds under its own objective, with exact ties resolved by the smallest seed. Refined $AE$ rescored uniform-GA teams only after selection.
+
+The LLM teams were generated on 27 August 2026 in three separate temporary ChatGPT Web chats, using the recorded interface label \texttt{GPT-5.6 Sol} with \texttt{High} reasoning mode. The same zero-shot prompt supplied graph-aligned pseudonymized profiles, the collaboration graph, and neutral project requirements with team sizes. It requested feasible teams prioritizing mandatory coverage, then optional coverage and prior collaboration, without GA/MILP outputs or the scoring formula. The predefined first-complete-valid-response rule retained response 1 in full; response 2 had invalid JSON, and valid response 3 was unused. The resulting 16 response-1 teams were used in the second practitioner review and in the separate industrial study's computational comparison (see the publication relationship in the main article); the LLM was not rerun for the practitioner evaluation.
+
+An earlier LLM condition contained nineteen comparison rows: sixteen project-level comparisons and three reversed-order repeats intended as within-participant consistency checks. We excluded this condition in full because its inputs retained direct target-project history that could disclose or reconstruct historical-team membership; consequently, none of its rows contributes to the reported results. For the replacement condition, we removed 91 direct links to the sixteen target projects from 78 of the 510 graph-aligned pseudonymized profiles while retaining the collaboration graph. This control mitigated specified direct leakage rather than removing all retrospective information.
+
+The second-round instrument distinguished clear preference, slight preference with both teams acceptable, and no meaningful preference with either acceptable, using five response categories and an optional open question for reasons.
+
+The judgments showed acceptable V2 recommendations alongside continuing disagreement. In 14/16 comparisons with LLM teams, both teams were acceptable: eleven slight preferences and three with no meaningful preference. Historical teams were more often preferred: seven historical preferences, three refined-GA preferences, and two equivalences. Against uniform GA, there were four refined-GA preferences, six equivalences, and two uniform-GA preferences; one equivalence was an identical-composition control. These results describe V2 revalidation, not statistical equivalence or a controlled improvement over V1. Section~\ref{sec:reproduction} discusses reuse of the expert and cases and the changed response instrument.
+
+The follow-up questionnaire supported a cautious missing-history default but questioned the collaboration peak and treatment of extensive history. The expert also discussed repeated work by a whole team, whereas the graph represents pairs. No replacement rule was implemented, so these judgments identify further elicitation needs without changing the V2 policy evaluated here.
+
+\paragraph{V2 objective comparison}
+A separate computational comparison examined how selecting teams with different objectives affected their scores on the refined policy. Across the same 16 reconstructed cases, each GA selected its best valid output from 30 seeds using its own objective, breaking exact ties by the smallest seed. Subsequent common-scale evaluation yielded mean $AE$ of 0.59047 for refined calibrated GA and 0.56755 for uniform GA: fourteen higher calibrated-GA scores and two ties. The \vTwoBaselines{} releases runs, selected seeds, rosters, and component scores. These scores measure performance under the refined objective, not practitioner approval or the causal benefit of \KESO.
+
+\paragraph{V2 aggregation sensitivity on fixed candidates}
+To isolate aggregation from search, we rescored 960 existing GA run records---480 from each generation condition, with 30 seeds per condition in 16 projects---using the same corrected V2 $AT$ and compressed $AC$. The records represent 726 distinct project--team compositions. No GA was rerun, and all outputs were retained rather than only best-of-30 representatives; thus, the analysis concerns the aggregation rule rather than the performance of the generating algorithms. We compared the arithmetic mean $M=(AT+AC)/2$ with
+\begin{equation}
+F_w=\frac{w\min(AT,AC)+\max(AT,AC)}{w+1},\quad w\in\{1,3,5,7,9\}.
+\label{eq:sensitivity}
+\end{equation}
+
+Because $F_1=M$, the tested values span progressively stronger bottleneck emphasis around the adopted $w=5$. This is a local sensitivity check, not a procedure for optimizing $w$. For $w=5$, $F_5=M-|AT-AC|/3$, explicitly penalizing imbalance. Recalculation matched the recorded V2 scores to $1.67\times10^{-16}$. Mean scores were 0.603258 for $M$ and 0.558590 for $F_5$; this difference is the intended penalty, not evidence that the teams became worse.
+
+The pooled Spearman correlation was 0.984, but within-project correlations averaged 0.874 and ranged from 0.720 to 0.968. Mean top-five overlap was only 3.3125 records, or 66.25\%. Six projects retained all five records; P7 retained one and P9 none. The same top record was selected in seven of 16 projects. Thus, a strong pooled correlation can coexist with different first-ranked candidates within projects. The study did not measure the organizational consequences of those differences.
+
+Nearby tested weights were more stable relative to $F_5$: pooled correlations exceeded 0.9988, and weights 3, 7, and 9 retained its top selection in 14, 15, and 14 projects, respectively. These results support local stability over the tested weights, not optimality of the 5:1 choice. Rankings used average ranks for correlation and stable row order for selection ties, retaining duplicate records. A tie-aware comparison of best composition sets used tolerance $10^{-12}$ only to absorb floating-point noise in the recomputed fixed-candidate scores; it preserved the top-selection counts. The \replpkg{} supplies all component scores and an independent verifier.
+
+RQ1 shows how \KESO{} connects explicit definitions, diagnosed rule changes, practitioner revalidation, and ranking sensitivity. This makes refinement inspectable, including remaining disagreements; it does not establish superiority over other elicitation or preference-learning methods.
+
+\subsection{RQ2: V1 evaluator fidelity and computational cost}
+\label{sec:rq2}
+RQ2 evaluates the optional surrogate path in phase~4: how much V1 BN behavior it preserves and how much evaluation time it saves. We assess score and distribution fidelity, candidate rankings and selections, and runtime under equal call budgets. All evidence in this subsection concerns V1; the V2 policy refinements are outside this comparison.
+
+\paragraph{Calibration and score fidelity}
+The V1 BN provided the reference outputs for calibration. We enumerated $5^3=125$ configurations of the three five-state technical inputs and $\binom{10}{4}=210$ distributions of six developer pairs across five collaboration tiers, yielding 26,250 scenarios. A deterministic hash split with seed 42 assigned 20,930 scenarios (79.73\%) to training and 5,320 (20.27\%) to holdout.
+
+A 125-setting grid crossed $w_{\min},w_{\max}\in\{1,2,3,4,5\}$ with the surrogate projection parameter $\sigma\in\{0.05,0.10,0.15,0.20,0.25\}$ on a fixed 3,000-case training subsample, also using seed 42. With technical weights fixed at the expert-defined 3:1:5 ratio, Brier-score minimization selected aggregation 5:1 and surrogate $\sigma=0.15$. Projection maps the scalar score to a distribution over the five ordinal centroids; Brier score measures distributional error, whereas mean absolute error (MAE) compares expected scores. The BN's separate ranked-node $\sigma=0.05$ favored agreement with expert rankings, while $\sigma=0.5$ minimized probabilistic error; the operational BN therefore prioritized discrimination. Because the BN uses ordinal collaboration states and the surrogate uses pair distributions, their discrepancies combine representation and approximation effects.
+
+To assess fidelity on candidate teams, a separate semisynthetic experiment sampled 200 size-four teams for each of six project profiles from the 192-profile pool, using seed 42. We report results for these 1,200 teams separately from the generated holdout scenarios in Table~\ref{tab:fidelity}. Errors were larger on candidate teams, predominantly positive, and heterogeneous across profiles. The expected-score MAE and distributional Brier score therefore describe different aspects of fidelity.
+
+\begin{table}[!htbp]
+\centering
+\caption{V1 fidelity to the BN reference. Regret is the BN-score difference between its best sampled candidate and the surrogate-selected candidate, not regret against the global feasible optimum.}
+\label{tab:fidelity}
+\small
+\begin{tabularx}{\textwidth}{@{}Yrr@{}}
+\toprule
+Measure & Generated holdout & Semisynthetic teams \\
+\midrule
+Observations & 5,320 & 1,200 \\
+Brier score & 0.015574 & 0.032837 \\
+Expected-score MAE & 0.038542 & 0.049560 \\
+Mean signed error (surrogate minus BN) & +0.03794 & +0.03959 \\
+\midrule
+\multicolumn{3}{@{}l}{Decision-level measures across the six semisynthetic profiles}\\
+Mean Spearman correlation (range) & \multicolumn{2}{r}{0.794 (0.448--0.973)}\\
+Mean pairwise-order agreement & \multicolumn{2}{r}{85.85\%}\\
+Mean top-10 / top-20 overlap & \multicolumn{2}{r}{0.800 / 0.775}\\
+Profiles sharing a top candidate & \multicolumn{2}{r}{3/6}\\
+BN regret, mean / maximum & \multicolumn{2}{r}{0.0237 / 0.0605}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Decision fidelity}
+Candidate selection exposed differences that average score error alone could conceal. Mean Spearman correlation was 0.794 (range 0.448--0.973), and only three of the six profiles shared a top candidate. Here, regret is the loss in BN score from choosing the surrogate's preferred sampled team instead of the BN's preferred sampled team. Relative regret averaged 7.12\% and reached 22.90\%. Profile P6 had MAE 0.10115; the largest absolute candidate-score error was 0.18748. These are disagreements with the BN on the sampled candidate set, not measured losses in team performance. Without a prespecified acceptance threshold, the comparison remains descriptive.
+
+\paragraph{Cost under equal evaluator-call budgets}
+The runtime benchmark used five profiles, four conditions, and five consecutive rounds per condition: surrogate without GA, surrogate with GA, BN without GA, and BN with GA. Each round made exactly $10+20\times10=210$ actual evaluator calls: ten during initialization and ten in each of 20 complete generations. Direct conditions evaluated the same number of sampled teams; GA conditions used population ten throughout the fixed schedule. Caching and early stopping were disabled. This schedule compares evaluation cost under equal call counts; it is separate from the full calibrated-GA configuration and the V2 search experiments.
+
+The machine ran Windows 10 Pro (64-bit), Intel Core i3-3217U at 1.80~GHz, and 6~GB RAM, with Python 3.13.3, pgmpy 1.0.0 VariableElimination, and NumPy 2.2.6. Execution used one Python process without explicit parallelism; numerical-backend threads were not constrained. Both evaluators were warmed up, project--round seeds were matched, console output was suppressed inside timed regions, and timing used \texttt{time.perf\_counter()}. Condition order was fixed rather than randomized; background load and CPU affinity were not controlled.
+
+Figure~\ref{fig:runtime} illustrates the 100 timing measurements. Mean direct-evaluation time was 0.5713~s for the surrogate and 11.2514~s for the BN, a 19.69-fold ratio. Corresponding GA-condition means were 0.5493 and 11.9139~s, a 21.69-fold ratio. The BN was slower in all 25 matched pairs in each comparison. For RQ2, the surrogate offered substantially cheaper evaluation on this setup, alongside measurable changes in rankings and selected candidates. This trade-off supports treating substitution as a representation choice that requires validation. Lower cost could shorten a run or fund additional search, but equivalent final teams or better quality under equal wall-clock budgets require a complete-search experiment.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/surrogate-runtime.png}
+\caption{V1 runtime under equal budgets of 210 evaluator calls per round. Bars represent means, and error bars represent standard deviations across five profiles and five rounds; direct and GA-scheduled conditions assess execution cost, not final-search equivalence.}
+\label{fig:runtime}
+\end{figure}
+
+
+
+\subsection{RQ3: V2 optimizer quality and budget-dependent choice}
+\label{sec:rq3}
+RQ3 holds the refined V2 arithmetic objective fixed and compares two solution paths: GA evaluation of candidate teams and a MILP solver using the corresponding mathematical formulation. The question is which scores, guarantees, and runtimes each path provides. Optimality here concerns the specified V2 objective, not practitioner approval or project success. In Table~\ref{tab:optimization}, we distinguish project instances with certified optimality from those with feasible but uncertified solutions and include the full 30-run GA selection budget.
+
+\paragraph{Design and comparisons}
+The $B_0$ baseline contains 12 project contexts at $k=4$; crossing them with $k\in\{5,6,7,8,9,10,12\}$ yields 84 configurations. The $B_1$ experiment uses the same contexts at $k=4$ with 1,000 candidates. Each configuration uses 30 GA runs, reflecting the operational recommendation budget---about five minutes sequentially at approximately 10~s per run---while characterizing stochastic variability. This budget is not time-matched to the MILP. The MILP uses a predefined two-hour ceiling of 7,200~s per configuration, divided equally between the two ordering subproblems. V2 records report Python 3.12.14 and Gurobi 13.0.3; because complete environment locks are unavailable, cross-experiment times are interpreted descriptively.
+
+Let $d=AE_{\mathrm{MILP}}-\max_{r=1}^{30}AE_{\mathrm{GA},r}$. A match is $|d|\leq10^{-5}$; this numerical tolerance accommodates rounding introduced because the stored MILP scores were persisted with six decimal places. It is applied once in score units rather than as an additional percentage tolerance. Positive $d$ favors the returned MILP score; negative $d$ favors the GA and is retained. A relative gap to the optimum is reported only when the MILP solver certified optimality. GA best-of-30 is a selection statistic, not the expected result of one run \cite{arcuri2011practical}; runtime comparisons therefore also show the sum of all 30 runs.
+
+\begin{table}[!htbp]
+\centering
+\caption{V2 quality and runtime by pool and team size. Cert.: project instances for which the MILP solver returned a solution proven optimal; match: GA best-of-30 matches to returned MILP scores, including feasible incumbents not proven optimal. Times are means across project instances in seconds; GA time sums 30 runs. The $B_0$, $k=4$ row is a separate aggregate baseline.}
+\label{tab:optimization}
+\small
+\begin{tabular}{@{}llrrr rr@{}}
+\toprule
+Pool & $k$ & Cert. & Match & Mean $|d|$ & MILP (s) & GA $\times30$ (s)\\
+\midrule
+$B_0$ & 4  & 12/12 & 9/12  & 0.00280 & 121.00 & 276.30$^{a}$\\
+$B_0$ & 5  & 12/12 & 10/12 & 0.00123 & 100.15 & 504.98\\
+$B_0$ & 6  & 12/12 & 10/12 & 0.00110 & 261.36 & 394.90\\
+$B_0$ & 7  & 12/12 & 8/12  & 0.00268 & 208.30 & 390.12\\
+$B_0$ & 8  & 11/12 & 8/12  & 0.00262 & 1505.28 & 512.01\\
+$B_0$ & 9  & 12/12 & 9/12  & 0.00039 & 741.27 & 557.22\\
+$B_0$ & 10 & 11/12 & 10/12 & 0.00027 & 1555.83 & 600.08\\
+$B_0$ & 12 & 10/12 & 10/12 & 0.00063 & 2018.99 & 650.91\\
+$B_1$ & 4  & 0/12 & 9/12   & 0.00298 & 7206.04 & 276.17\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $^{a}$Calculated as 30 times the reported baseline mean of 9.21~s per run; not an independently timed batch.
+\end{table}
+
+\paragraph{510 candidates: useful exactness and increasing workload}
+At $k=4$, the MILP solver returned solutions proven optimal for all 12 instances. The GA matched nine, with mean relative gap 0.3879\% and maximum 2.5986\%. All 360 runs were feasible. The MILP solver averaged 121~s, versus 9.21~s per GA run: a single GA run was faster, but the full best-of-30 selection budget was approximately 276.3~s. For this baseline, the recorded mean MILP time was below the estimated total budget used to select the best of 30 GA runs.
+
+The \milpFormulation{} reports a V2 implementation check on these 12 controlled size-four profiles: direct rescoring of the MILP-selected teams differed from the solver objective by at most $5.67\times10^{-7}$.\footnote{A separate check of V1-selected teams yielded a maximum difference of $4.17\times10^{-7}$. That result concerns the V1 arithmetic representation and is not used to validate V2.} This checks the returned V2 solutions, rather than every model branch or the larger-team and 1,000-candidate experiments. For the controlled benchmark, MILP time sums the two ordering subproblems; their separate times and statuses were not retained in the result CSV.
+
+Across the 84 larger-team instances, the MILP solver returned solutions proven optimal in 80 instances and feasible solutions not proven optimal in four. The GA matched the returned MILP score in 65 configurations: 63 with certified optimality and two involving uncertified incumbents. The MILP solver returned the higher score in the other 19; the GA exceeded none. Mean absolute difference was 0.00127472 and the maximum was 0.02167. All 2,520 GA runs were feasible. Within-configuration GA score standard deviations had median 0.01574 and range 0.00604--0.03853, showing why best-run agreement should not be read as typical-run equivalence.
+
+Computational effort was heterogeneous rather than monotonic at every team size. MILP mean time rose to 2,018.99~s at $k=12$, but its median there was 1,282.44~s. The four uncertified cases were P10/$k=8$, P2/$k=10$, P2/$k=12$, and P8/$k=12$; the GA matched the first and third. P10/$k=8$ recorded 14,390.14~s despite the nominal 7,200~s budget. This budget overrun limits a strict time-budget interpretation of that case. At larger sizes, the aggregate 30-run GA budget remained hundreds of seconds, offering a different time--assurance trade-off from MILP certification.
+
+\paragraph{1,000 candidates: comparisons to incumbents, not optima}
+None of the 12 MILP solver runs returned a solution proven optimal. The GA matched nine returned MILP incumbents, while the MILP incumbent scored higher in two instances. Notably, in P5 the GA produced the best observed solution: its score of 0.69315561 exceeded the time-limited MILP incumbent of 0.68962900. Mean absolute difference was 0.00298195, with a maximum of 0.01836569; P3 and P12 favored the MILP incumbent by 0.01836569 and 0.01388866, respectively. The negative signed difference for P5 records a feasible GA solution better than the solver's returned incumbent, showing that an exact method interrupted before proving optimality need not have returned the best solution observed across the compared methods.
+
+All 360 GA runs in $B_1$ were feasible. Together with the 2,520 larger-team runs in $B_0$, the two scalability experiments therefore comprised 2,880 feasible runs, separate from the size-four $B_0$ baseline. The $B_1$ within-configuration score standard deviations had median 0.033 and range 0.01486--0.04380. MILP runtime averaged 7,206.04~s, compared with 276.17~s for the complete 30-run GA budget, a descriptive ratio of 26.09. This does not bound GA distance from an unknown optimum or establish what either engine would achieve under identical wall-clock budgets.
+
+RQ3 supports context-dependent solver choice under a fixed V2 objective: the MILP solver certified most $B_0$ configurations, whereas the GA required less recorded computation in $B_1$ without certifying optimality. This illustrates \KESO{}'s separation of the problem from the search algorithm. The trade-off is configuration-specific: pool construction may affect difficulty, $B_1$ was not crossed with larger teams, and common wall-clock budgets were not tested. The \replpkg{} supplies scores, statuses, dispersion, exceptions, and recomputation scripts.
+
+
+\section{Artifact Map and Reproduction Boundaries}
+\label{sec:reproduction}
+The public package is an analysis-reproduction package, not a complete end-to-end execution environment. It includes de-identified derived results and standard-library Python scripts. Original personnel profiles, collaboration graphs, and elicitation records are restricted or outside the public release. The new Expert Systems edition reorganizes the presentation while preserving the numerical files inherited from release 1.3.1 of the earlier package. This packaging change does not create new experimental evidence.
+
+\subsection{Evidence-to-artifact map}
+The repository README gives runnable commands and links for each analysis. The principal directories are:
+\begin{itemize}
+\item \texttt{data/keeo\_traceability/}: semantic audit and summary for eight constructs. The historical directory name is retained for compatibility; the method is KESO.
+\item \texttt{data/v2/}: refinement and practitioner aggregates, parameters, controlled-baseline summaries, and separate scalability directories for 510 and 1,000 candidates.
+\item \texttt{data/v2/evaluator\_sensitivity/}: 960 fixed-candidate records and derived ranking, overlap, and weight-sensitivity summaries.
+\item \texttt{data/surrogate/}: V1 candidate-score pairs, fidelity summaries, and 100 raw runtime measurements. Generated holdout and distributional errors are aggregate releases, not raw prediction pairs.
+\item \texttt{data/rq3\_exact\_vs\_ga/} and \texttt{data/scalability\_b0/}: historical V1 search evidence, retained for lineage and explicitly excluded from the article's V2 optimizer results.
+\item \texttt{scripts/}: independent analysis and integrity verification. Benchmark runners are interfaces requiring external implementations and inputs, not complete experimental pipelines.
+\item \texttt{docs/}: data dictionary, knowledge versions, semantic traces, environment records, practitioner and LLM provenance, and commit-pinned external artifacts.
+\end{itemize}
+
+Running \texttt{python scripts/verify\_package.py} checks record counts, comparison conventions, signed differences, canonical values, de-identification checks, and file hashes, and recomputes the V1 runtime condition summaries. Separate scripts regenerate decision-fidelity measures, fixed-candidate V2 sensitivity results, and solver-status-aware scalability summaries. The README identifies output directories and dependencies. Hashes check integrity, not the validity of the original data collection.
+
+\subsection{External artifacts}
+The \vTwoBaselines{} provides the corrected own-objective-selected comparison, including 480 runs from each GA condition. These records are distinct from the sensitivity corpus, which retains all candidate records for rescoring. The \milpFormulation{} specifies the nonlinear problem, linearization, and controlled-profile correspondence checks. The \historicalProfiles{} identifies official and available roster sizes. Each link is pinned to a repository commit; \texttt{docs/EXTERNAL\_ARTIFACTS.md} records SHA-256 checksums and the exact URLs.
+
+\subsection{Limits to regeneration and interpretation}
+Individual V2 scalability runs, original calibration cases, complete version-matched evaluator and solver implementations, and unrestricted organizational inputs are not released. The 40-card practitioner review is represented by aggregate counts; its row-level judgments are not reproduced by the verification scripts. The staffing-LLM prompt and three raw responses were retained locally but are absent from the public workbook. Complete regeneration also requires numerical boundary parameters, input-pool construction and graph manifests, and environment locks.
+
+Historical profiles are incomplete in 12 of 16 retrospective cases, including all historical comparators in the second round. Their scores use available members, whereas generated teams retain official team sizes. Reconstructed requirements and unequal effective roster sizes limit common-score comparisons. An earlier LLM condition with direct historical-membership leakage is excluded from the reported results. The retained condition removed direct target-project links but kept historical information in the collaboration graph.
+
+The same expert supplied the policy and subsequent judgments. Revalidation is therefore formative, not independent confirmation. Different rounds and candidate pools must not be combined into an estimate of improvement or treated as independent organizational replications. A time-limited MILP incumbent is not an optimum unless global certification is recorded, and best-of-30 GA agreement is not a single-run success rate.
+
+\section*{AI-assisted preparation}
+OpenAI Codex assisted document structuring, drafting, language refinement, and consistency checks. Scientific responsibility remains with the authors.
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
