@@ -113,14 +113,31 @@ not pool their means.
 | `reported_fit_error` | Recorded calibration error; no more specific metric name is inferred. |
 | `parameter` / `value` / `status` | Reported coefficient and its precision/availability status. |
 
+## Algorithm names and archived identifiers
+
+The article calls the genetic algorithm that uses the manager's scoring rules the **expert-driven GA** (G). The **uniform GA** (U) combines inputs using simple arithmetic means. V1 and V2 identify scoring-rule versions. The paired comparison in Section 5.4 uses G under V2. Each algorithm selected its recommendation using its own objective. Only then were the recommendations compared on the same V2 scale.
+
+The source identifiers and published output keys remain unchanged so that earlier imports and analysis scripts still work.
+
+| Where to look | Expert-driven GA (G) | Uniform GA (U) |
+|---|---|---|
+| Workbook sheets | `GA Calibrated Runs`, `GA Calibrated Selected` | `GA Uniform Runs`, `GA Uniform Selected` |
+| Selection score in the run sheets | `fitness_search` | `fitness_uniform_raw` |
+| Workbook project-summary prefix | `GA_calibrated_refined_` | `GA_uniform_selected_refined_` |
+| Review origins in `judgments.csv` | `GA_refined` | `Uniform_GA` |
+| Method in `runs.csv` and suffix in Table 7 | `G`, `_G` | `U`, `_U` |
+| Selected seed in `pairs.csv` | `calibrated_seed` | `uniform_seed` |
+
+In `summary.json`, `calibrated_runs` describes executions of G and `calibrated_selected_higher` counts pairs in which the selected G team scored higher under V2. In `practitioner_revalidation_summary.csv`, `refined_ga_preferred`, `refined_clear` and `refined_slight` count preferences for G. In P11, `GA_refined_or_Uniform_GA_identical_composition` records that the same roster appeared on both sides. The older V1 benchmark uses `GA_CALIBRADO_CCC` for the expert-driven GA with Convex Combination Crossover. These labels do not identify additional algorithms.
+
 ## Second practitioner review and Section 5.4
 
 Files are in `data/v2/paired_review/` unless indicated otherwise. See [the analysis protocol](PAIRED_REVIEW.md).
 
 - `judgments.csv` uses `row_id` for the blinded card, `project_id` for the pseudonymous project and `comparison_type` for the alternative. `team_a_origin` and `team_b_origin` decode the sides, which are ambiguous for the identical P11 control. `raw_response` preserves the recorded answer. `normalized_result` encodes GA or Comparator plus clear or slight, or Equivalent (no meaningful preference). `both_teams_acceptable` flags explicit acceptance of both.
 - `../practitioner_revalidation_summary.csv` groups by comparator. Two preference columns count all directions including slight ones. The four final fields separate direction by strength. `equivalent` means no meaningful preference. `both_acceptable` sums these responses and all slight preferences. Only a clear preference omits an explicit judgment about both. `identical_composition_control` counts the P11 control once. `evidence_level` indicates recalculation from responses.
-- `runs.csv` is keyed by `project,method,seed`. G is expert-driven, U uniform. `roster_code` identifies equal compositions within a project. Labels are local to this dataset. `size` and `must_ok` preserve size and the recorded coverage check. `own_score` is the selection objective. AT, AC and AE give V2 technology coverage, collaboration and total. `selected_in_source` marks the archived representative, verified against fresh selection.
-- `pairs.csv` links each uniform card to G and U seeds, component and total scores. `delta_min` and `delta_max` subtract U from G for the lower and higher components. `weight_tie_ge_1` is blank without an isolated tie at w ≥ 1. Order codes +1, 0 and −1 denote G above, tied with and below U. Run counts compare each G run with selected U. The last three fields identify the highest V2 value among all U runs, its seed and whether it exceeds selected G. This extra run is never substituted for the displayed U team.
+- `runs.csv` is keyed by `project,method,seed`. G denotes the expert-driven GA and U the uniform GA. `roster_code` identifies equal compositions within a project. Labels are local to this dataset. `size` and `must_ok` preserve size and the recorded coverage check. `own_score` is the selection objective. AT, AC and AE give V2 technology coverage, collaboration and total. `selected_in_source` marks the archived representative, verified against fresh selection.
+- `pairs.csv` links each comparison between the two GAs to the selected seeds, component and total scores. `delta_min` and `delta_max` subtract U from G for the lower and higher components. `weight_tie_ge_1` is blank without an isolated tie at w ≥ 1. Order codes +1, 0 and −1 denote G above, tied with and below U. Run counts compare each G run with selected U. The last three fields identify the highest V2 value among all U runs, its seed and whether it exceeds selected G. This extra run is never substituted for the displayed U team.
 - `table7.csv` formats the four illustrative pairs. `summary.json` gives directional bounds, accepted-comparison totals, run counts with and without the control, and projects with a feasible counterexample.
 - The separate `evaluator_sensitivity/` outputs `intervals.csv`, `boundary_teams.csv`, `grid_check.csv` and `collaboration_scale.csv` are described in [the sensitivity guide](EVALUATOR_SENSITIVITY.md).
 

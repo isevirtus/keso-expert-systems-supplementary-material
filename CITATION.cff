@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this replication package, please cite the associated paper and this repository."
 title: "KESO: Expert Systems with Applications Supplementary Material"
 type: dataset
-version: 2.0.0
+version: 2.0.1
 date-released: "2026-12-29"
 repository-code: "https://github.com/isevirtus/keso-expert-systems-supplementary-material"
 authors:

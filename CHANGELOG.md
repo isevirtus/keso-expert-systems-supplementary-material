@@ -1,5 +1,10 @@
 # Changelog
 
+## Expert Systems with Applications edition 2.0.1 — 2026-12-29
+
+- Applied the article's terms **expert-driven GA** and **uniform GA** to the supplement, review guides and script descriptions. V1 and V2 identify versions of the scoring rules.
+- Mapped the article's terminology to the original field and sheet names in the [data dictionary](docs/DATA_DICTIONARY.md#algorithm-names-and-archived-identifiers). Input records, selection rules, output schemas and numerical results are unchanged.
+
 ## Expert Systems with Applications edition 2.0.0 — 2026-12-29
 
 - Added the 40-card response projection, 720 run records, optional source importer, Section 5.4 diagnostic, Table 7, and automated recomputation.

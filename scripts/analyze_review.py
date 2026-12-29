@@ -1,4 +1,7 @@
-"""Reproduce the second review and ESWA Section 5.4 from the two released CSVs."""
+"""Reproduce the second review and ESWA Section 5.4 from the two released CSVs.
+
+G denotes the expert-driven GA and U the uniform GA. Input codes and output
+keys follow the published data dictionary for compatibility with earlier releases."""
 import argparse
 from collections import Counter, defaultdict
 import csv

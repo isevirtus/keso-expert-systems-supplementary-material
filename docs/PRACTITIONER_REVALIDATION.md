@@ -1,6 +1,6 @@
 # Second blinded review of V2 recommendations
 
-The staffing manager who helped define the model assessed 40 unique pairs. The two sides used blind codes and concealed method names and objective scores. Each pair contained the V2 expert-driven GA (G) recommendation. The other side came from one of three sources. [All responses](../data/v2/paired_review/judgments.csv) are available. None contained a written explanation.
+The staffing manager who helped define the model assessed 40 unique pairs. The two sides used blind codes and concealed method names and objective scores. Each pair included the team recommended by the expert-driven GA (G) under the V2 scoring rules. The other side came from one of three sources. [All responses](../data/v2/paired_review/judgments.csv) are available. None contained a written explanation.
 
 | Alternative | Clear G | Slight G | No meaningful preference | Slight alternative | Clear alternative | Both explicitly acceptable |
 |---|---:|---:|---:|---:|---:|---:|
@@ -14,7 +14,7 @@ Both slight preferences and no meaningful preference explicitly accept both team
 ## How the comparison set was formed
 
 - The manager reviewed all 16 retained response-1 LLM teams again. An earlier LLM condition was excluded in full. Four exact matches with historical rosters (P2, P3, P5, P10) occurred in that discarded condition. The earlier omission of these historical cards carried over to keep the second review at 40 comparisons. None of the retained 16 LLM teams exactly matched its historical roster.
-- The original uniform-GA subset excluded P4, P6, P10 and P14 because the GA recommendations then coincided. The second round retained the same 12 projects. Correcting selection to use the uniform objective changed the uniform teams in all 12 of these cases. The V2 expert-driven teams were newly generated. Each GA selected its best valid result among 30 seeds under its own objective, using the lowest seed for an exact tie. The refined score was applied to U only after selection.
+- The first review excluded P4, P6, P10 and P14 from the comparison with the uniform GA because both algorithms had selected the same teams in those projects. The second round retained the same 12 projects. Correcting the selection rule changed the uniform GA's recommendation in all 12 cases. The expert-driven GA generated new recommendations using V2. Each GA selected its best valid result among 30 seeds under its own objective, using the lowest seed for an exact tie. We scored the uniform GA's recommendation under V2 only after selection.
 - The second review used fresh blind codes and side assignments. It contained no reversed repeats. The 19 excluded LLM cards (16 plus three reversed repeats) belong to the earlier condition. They contribute no observations here.
 
 ## Limits of comparisons across rounds

@@ -2,11 +2,13 @@
 
 **Knowledge Engineering for Search and Optimization: Tracing Expert Judgments from Objectives to Recommendations**
 
-ESWA submission edition 2.0.0. The repository name retains the earlier venue for continuity. This edition accompanies a manuscript under preparation.
+ESWA submission edition 2.0.1. The repository name retains the earlier venue for continuity. This edition accompanies a manuscript under preparation.
 
 ## Reproduce Section 5.4 and Table 7
 
 How can engineers tell whether to revisit the scoring rule, ask the manager for more information, or investigate the search? We connected the manager's recorded choices to the scores and runs behind the two GA recommendations for each of 12 projects.
+
+The **expert-driven GA** (G) is the genetic algorithm whose objective function reflects the staffing manager's judgments about technology coverage and prior collaboration. The **uniform GA** (U) uses simple arithmetic means. Each algorithm selects a team using its own objective. We then compare both teams under the V2 scoring rules. The [data dictionary](docs/DATA_DICTIONARY.md#algorithm-names-and-archived-identifiers) connects these names to the original workbook and script identifiers.
 
 Run the following from the repository root with Python 3.10 or newer. The analysis uses the standard library and works offline.
 
@@ -16,7 +18,7 @@ python scripts/analyze_review.py --check
 
 - [40 blinded judgments](data/v2/paired_review/judgments.csv) give [the direction and strength of preferences](data/v2/practitioner_revalidation_summary.csv) for all three comparators. Both teams were explicitly acceptable on 31 cards.
 - [720 run records](data/v2/paired_review/runs.csv) cover the 12 GA comparisons, with 30 runs per algorithm per project. [The script](scripts/analyze_review.py) repeats selection under each algorithm's own objective and checks the final V2 calculation for every record.
-- [All 12 pairs](data/v2/paired_review/pairs.csv), [the four cases in Table 7](data/v2/paired_review/table7.csv) and [the summary](data/v2/paired_review/summary.json) show which disagreements a different weight can explain. The weight can reverse P5. In P7 the preferred team trails on both criteria. In 94 of 360 runs the expert-driven GA fell below the selected uniform team's V2 score.
+- [All 12 pairs](data/v2/paired_review/pairs.csv), [the four cases in Table 7](data/v2/paired_review/table7.csv) and [the summary](data/v2/paired_review/summary.json) show which disagreements a different weight can explain. Changing the weight can reproduce the manager's preference in P5. In P7 the preferred team trails on both criteria. In 94 of 360 runs the expert-driven GA returned a team with a lower V2 score than the uniform GA's selected team.
 - [Analysis guide and optional source import](docs/PAIRED_REVIEW.md) covers denominators, tie rules, control exclusions and limits. [Review protocol](docs/PRACTITIONER_REVALIDATION.md) explains exactly which teams the manager saw.
 
 ## Start here

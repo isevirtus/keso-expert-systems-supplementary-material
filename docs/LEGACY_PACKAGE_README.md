@@ -1,4 +1,4 @@
-> Historical record only. The [ESWA edition](../README.md) supersedes the evidence availability and second-review descriptions below.
+> Historical record only. References below to the refined GA correspond to the expert-driven GA under V2. See the [terminology map](DATA_DICTIONARY.md#algorithm-names-and-archived-identifiers). The [ESWA edition](../README.md) supersedes the evidence availability and second-review descriptions below.
 
 # KESO-STFP Replication Package
 

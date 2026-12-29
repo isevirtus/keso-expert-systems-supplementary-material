@@ -19,7 +19,7 @@
 
 \title{Supplementary Material: Knowledge Engineering for Search and Optimization}
 \author{Felipe Cunha and coauthors}
-\date{Expert Systems with Applications, version 2.0.0}
+\date{Expert Systems with Applications, version 2.0.1}
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
@@ -128,7 +128,9 @@ Implementation checks correspond to gate G3: direct rescoring compares the objec
 
 \subsection{Search, recommendation review, and refinement}
 \label{sec:stfp-search}
-Phase~5 searches for feasible teams. In the GA path, a team is encoded as distinct developer identifiers, with unordered membership defining its phenotype and the same selection decisions as the binary variables $x_i$. Infeasible individuals receive $-1$, and feasible individuals receive $AE_v$. Convex Combination Crossover (CCC) was retained after an operator comparison, without establishing its general superiority \cite{cunha2025genetic}. Reduced-budget adaptive racing over 205 pre-2025 projects, chronologically split into 144 training, 31 validation, and 30 held-out test cases, selected population 150, crossover probability one, mutation 0.005, three elites, at most 200 generations, and termination after 20 stagnant generations. The sixteen 2025 evaluation cases were excluded from calibration.
+In phase~5 we used a genetic algorithm (GA) to search for feasible teams. We call it the \emph{expert-driven GA} because the staffing manager's judgments shaped its objective function. That function combines technology coverage and prior collaboration. V1 and V2 identify the scoring rules used in the two iterations. The \emph{uniform GA} provides a comparison by combining inputs with simple arithmetic means.
+
+A chromosome lists distinct developer identifiers. Its unordered membership represents the same selection decisions as the binary variables $x_i$. The expert-driven GA assigns $-1$ to infeasible individuals and $AE_v$ to feasible ones. Convex Combination Crossover (CCC) was retained after an operator comparison, without establishing its general superiority \cite{cunha2025genetic}. Reduced-budget adaptive racing over 205 pre-2025 projects, chronologically split into 144 training, 31 validation, and 30 held-out test cases, selected population 150, crossover probability one, mutation 0.005, three elites, at most 200 generations, and termination after 20 stagnant generations. The sixteen 2025 evaluation cases were excluded from calibration.
 
 The selected configuration outperformed the preliminary baseline in 28 of 30 held-out projects. Mutation 0.005 was the lowest tested value and is not claimed to be globally optimal. Selecting distinct parents from the top 50\% and using improvement threshold $10^{-4}$ were fixed implementation choices rather than calibrated parameters. Repair enforces distinctness and feasibility, while sorted-team keys support caching. These settings are experimental choices, not requirements of \KESO{} \cite{eiben2003introduction}; the V1 runtime benchmark uses a separate fixed-call configuration (Section~\ref{sec:rq2}).
 
@@ -164,7 +166,7 @@ RQ & Target/version & Material and unit & Main measures \\
 \label{sec:rq1}
 RQ1 examines what elicitation made explicit, how recommendation review changed the policy, and how scoring choices affected rankings. The semantic audit found definitions, five-state anchors, and worked examples for all eight constructs, implementation traces for six, and exclusion records for two. The V1 BN and its surrogate preserved the five relations $DA,ED,LP\rightarrow AT$ and $AT,AC\rightarrow AE$ through different numerical implementations. These records make the modeled concepts and their operational use inspectable; they establish documentation coverage, rather than exhaustiveness of the variables or agreement among independent assessors.
 
-The next step was to examine whether recommendations reflected the expert's judgments. In the initial V1 review, the expert accepted 12 of 16 GA recommendations unchanged or with small changes, yet comparative judgments exposed disagreements with the score. These disagreements prompted revisions to requirement-priority composition and collaboration scaling. We map the resulting knowledge decisions to their executable representations in Table~\ref{tab:refinement}. The 12/16 result concerns initial acceptability; V2 revalidation is reported separately below.
+The next step was to examine whether recommendations reflected the expert's judgments. In the initial V1 review, the manager accepted 12 of the 16 recommendations from the expert-driven GA, either as proposed or with minor changes. Comparing teams side by side revealed disagreements with the score. These disagreements prompted revisions to requirement-priority composition and collaboration scaling. We map the resulting knowledge decisions to their executable representations in Table~\ref{tab:refinement}. The 12/16 result concerns initial acceptability; V2 revalidation is reported separately below.
 
 \begin{table}[!htbp]
 \centering
@@ -202,9 +204,9 @@ Recalibration reused the original six requirement-priority scenarios and their 1
 \paragraph{Practitioner revalidation of V2}
 The second review examined recommendations generated under the refined policy in 16 retrospective project cases. Requirements were reconstructed from historical members with available profiles: technologies present in all such profiles became Must, those in 50--99\% became Should, and other observed technologies became Could. Missing members were excluded from the denominator. These requirements are retrospective proxies, rather than contemporaneous specifications; the \historicalProfiles{} records official and available roster sizes.
 
-The staffing manager compared 40 pairs without seeing their sources or scores. A newly generated V2 recommendation appeared on each card alongside one of 16 retained LLM teams, 12 historical teams or 12 uniform-GA teams. Each GA selected its best feasible team over 30 seeds using its own objective. The smallest seed broke exact ties. We then applied the V2 scoring rule to the selected uniform teams.
+The staffing manager compared 40 pairs without seeing their sources or scores. Each card paired a new recommendation from the expert-driven GA under V2 with one of 16 retained LLM teams, 12 historical teams or 12 teams selected by the uniform GA. Each GA selected its best feasible team over 30 seeds using its own objective. The smallest seed broke exact ties. We then applied the V2 scoring rule to the teams selected by the uniform GA.
 
-Four historical comparisons (P2, P3, P5 and P10) had been omitted after an earlier, subsequently discarded LLM condition reproduced those rosters. Keeping this omission limited the second review to 40 comparisons. None of the 16 retained LLM teams exactly matched its historical roster. The earlier GA comparison had omitted P4, P6, P10 and P14 because the teams then coincided. The same twelve projects remained in the second review, but correcting the uniform selection rule changed all twelve uniform teams. The second review used fresh blind codes and side assignments, with no reversed repeats.
+Four historical comparisons (P2, P3, P5 and P10) had been omitted after an earlier, subsequently discarded LLM condition reproduced those rosters. Keeping this omission limited the second review to 40 comparisons. None of the 16 retained LLM teams exactly matched its historical roster. The earlier GA comparison had omitted P4, P6, P10 and P14 because the teams then coincided. The same twelve projects remained in the second review, but correcting the selection rule changed the uniform GA's recommendation in all twelve cases. The second review used fresh blind codes and side assignments, with no reversed repeats.
 
 The LLM teams were generated on 27 August 2026 in three separate temporary ChatGPT Web chats, using the recorded interface label \texttt{GPT-5.6 Sol} with \texttt{High} reasoning mode. The same zero-shot prompt supplied graph-aligned pseudonymized profiles, the collaboration graph, and neutral project requirements with team sizes. It requested feasible teams prioritizing mandatory coverage, then optional coverage and prior collaboration, without GA/MILP outputs or the scoring formula. The predefined first-complete-valid-response rule retained response 1 in full; response 2 had invalid JSON, and valid response 3 was unused. The resulting 16 response-1 teams were used in the second practitioner review and in the separate industrial study's computational comparison (see the publication relationship in the main article); the LLM was not rerun for the practitioner evaluation.
 
@@ -216,7 +218,7 @@ The response scale distinguished clear and slight preferences in either directio
 \small
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{V2 GA} & No preference & \multicolumn{2}{c}{Alternative} & Both acceptable\\
+ & \multicolumn{2}{c}{Expert-driven GA} & No preference & \multicolumn{2}{c}{Alternative} & Both acceptable\\
 \cmidrule(lr){2-3}\cmidrule(lr){5-6}
 Alternative & Clear & Slight & & Slight & Clear & \\
 \midrule
@@ -232,7 +234,7 @@ The two rounds differed in the rules, response scale and displayed collaboration
 The follow-up questionnaire supported a cautious missing-history default but questioned the collaboration peak and treatment of extensive history. The expert also discussed repeated work by a whole team, whereas the graph represents pairs. No replacement rule was implemented, so these judgments identify further elicitation needs without changing the V2 policy evaluated here.
 
 \paragraph{V2 objective comparison}
-A separate computational comparison examined how selecting teams with different objectives affected their scores on the refined policy. Across the same 16 reconstructed cases, each GA selected its best valid output from 30 seeds using its own objective, breaking exact ties by the smallest seed. Subsequent common-scale evaluation yielded mean $AE$ of 0.59047 for refined calibrated GA and 0.56755 for uniform GA: fourteen higher calibrated-GA scores and two ties. The \vTwoBaselines{} releases runs, selected seeds, rosters, and component scores. These scores measure performance under the refined objective, not practitioner approval or the causal benefit of \KESO.
+A separate computational comparison examined how selecting teams with different objectives affected their scores on the refined policy. Across the same 16 reconstructed cases, each GA selected its best valid output from 30 seeds using its own objective, breaking exact ties by the smallest seed. We then evaluated both recommendations under V2. The mean $AE$ was 0.59047 for the expert-driven GA and 0.56755 for the uniform GA. The expert-driven GA's team scored higher in fourteen projects and tied in two. The \vTwoBaselines{} releases runs, selected seeds, rosters, and component scores. These scores measure performance under the refined objective, not practitioner approval or the causal benefit of \KESO.
 
 \paragraph{V2 aggregation sensitivity on fixed candidates}
 To isolate aggregation from search, we rescored 960 existing GA run records---480 from each generation condition, with 30 seeds per condition in 16 projects---using the same corrected V2 $AT$ and compressed $AC$. The records represent 726 distinct project--team compositions. No GA was rerun, and all outputs were retained rather than only best-of-30 representatives; thus, the analysis concerns the aggregation rule rather than the performance of the generating algorithms. We compared the arithmetic mean $M=(AT+AC)/2$ with
@@ -290,7 +292,7 @@ BN regret, mean / maximum & \multicolumn{2}{r}{0.0237 / 0.0605}\\
 Candidate selection exposed differences that average score error alone could conceal. Mean Spearman correlation was 0.794 (range 0.448--0.973), and only three of the six profiles shared a top candidate. Here, regret is the loss in BN score from choosing the surrogate's preferred sampled team instead of the BN's preferred sampled team. Relative regret averaged 7.12\% and reached 22.90\%. Profile P6 had MAE 0.10115; the largest absolute candidate-score error was 0.18748. These are disagreements with the BN on the sampled candidate set, not measured losses in team performance. Without a prespecified acceptance threshold, the comparison remains descriptive.
 
 \paragraph{Cost under equal evaluator-call budgets}
-The runtime benchmark used five profiles, four conditions, and five consecutive rounds per condition: surrogate without GA, surrogate with GA, BN without GA, and BN with GA. Each round made exactly $10+20\times10=210$ actual evaluator calls: ten during initialization and ten in each of 20 complete generations. Direct conditions evaluated the same number of sampled teams; GA conditions used population ten throughout the fixed schedule. Caching and early stopping were disabled. This schedule compares evaluation cost under equal call counts; it is separate from the full calibrated-GA configuration and the V2 search experiments.
+The runtime benchmark used five profiles, four conditions, and five consecutive rounds per condition: surrogate without GA, surrogate with GA, BN without GA, and BN with GA. Each round made exactly $10+20\times10=210$ actual evaluator calls: ten during initialization and ten in each of 20 complete generations. Direct conditions evaluated the same number of sampled teams; GA conditions used population ten throughout the fixed schedule. Caching and early stopping were disabled. We used this schedule to compare evaluation costs at equal call counts. The expert-driven GA used a different search budget when recommending teams. The V2 search experiments also used a separate protocol.
 
 The machine ran Windows 10 Pro (64-bit), Intel Core i3-3217U at 1.80~GHz, and 6~GB RAM, with Python 3.13.3, pgmpy 1.0.0 VariableElimination, and NumPy 2.2.6. Execution used one Python process without explicit parallelism; numerical-backend threads were not constrained. Both evaluators were warmed up, project--round seeds were matched, console output was suppressed inside timed regions, and timing used \texttt{time.perf\_counter()}. Condition order was fixed rather than randomized; background load and CPU affinity were not controlled.
 
@@ -356,7 +358,7 @@ RQ3 supports context-dependent solver choice under a fixed V2 objective: the MIL
 
 \subsection{Tracing judgments to the two GA recommendations}
 \label{sec:pairs}
-Section~5.4 of the article reuses the twelve second-round cards comparing the expert-driven GA ($G$, calibrated to the manager's preferences) with the uniform GA ($U$). We linked each card to the project and the source of each recommendation. The source authors matched compositions before releasing the crosswalk. Project and method identify the selected runs in the public workbook. There are 30 runs per method per project, or 720 run records. These records may contain repeated teams. The controlled four-person MILP benchmarks concern separate instances.
+Section~5.4 of the article reuses the twelve second-round cards comparing the expert-driven GA ($G$) under V2 with the uniform GA ($U$). We linked each card to the project and the source of each recommendation. The source authors matched compositions before releasing the crosswalk. Project and method identify the selected runs in the public workbook. There are 30 runs per method per project, or 720 run records. These records may contain repeated teams. The controlled four-person MILP benchmarks concern separate instances.
 
 \paragraph{Checking the implementation}
 For each record we recomputed Equation~\ref{eq:sensitivity} at $w=5$ from the archived technology coverage and prior collaboration scores. All 720 totals agreed within $10^{-12}$. This check covers the last aggregation step. It cannot detect a mistake shared by the recorded component scores and their use in the total. After selection, $G$ scored higher in eleven projects. In P11 the two algorithms selected the same team, and the manager expressed no preference.
@@ -391,7 +393,7 @@ The model reproduces four of six directions at $w=5$ and three at $w=1$. Reducin
 \paragraph{Checking the search}
 The selected $U$ team is a known feasible option. In eight projects, at least one $G$ run fell below its V2 score. This happened in 94 of 360 runs, including 12 of 30 in P5 and 11 of 30 in P7. Excluding the identical-composition control leaves 67 of 330 runs across seven of eleven projects. Each single run faces a team selected over thirty runs. The counts do not measure comparative performance under equal budgets.
 
-P2 illustrates why even the best recorded $G$ team may fall short. Its score was 0.471248. The manager saw the uniform team's own-objective winner (seed 2, V2 score 0.445913). Another feasible uniform run (seed 27) scored 0.472861 under V2. This unshown alternative establishes that the best $G$ score was below the achievable maximum without establishing the maximum itself.
+P2 illustrates why even the best recorded $G$ team may fall short. Its score was 0.471248. The manager saw the team that the uniform GA selected using its own objective (seed 2, V2 score 0.445913). Another run of the uniform GA (seed 27) produced a feasible team that scored 0.472861 under V2. This unshown alternative establishes that the best $G$ score was below the achievable maximum without establishing the maximum itself.
 
 \section{Artifact Map and Reproduction Boundaries}
 \label{sec:reproduction}
@@ -413,7 +415,7 @@ The repository README gives runnable commands and links for each analysis. The p
 Running \texttt{python scripts/verify\_package.py} rebuilds the paired analysis and continuous weight intervals, checks record counts, comparison conventions, signed differences, canonical values, de-identification checks, and file hashes, and recomputes the V1 runtime condition summaries. Separate scripts regenerate decision-fidelity measures, fixed-candidate V2 sensitivity results, and solver-status-aware scalability summaries. The README identifies output directories and dependencies. Hashes check integrity, not the validity of the original data collection.
 
 \subsection{External artifacts}
-The \vTwoBaselines{} provides the corrected own-objective-selected comparison, including 480 runs from each GA condition. The paired analysis uses the 12 projects with a uniform comparison. The sensitivity corpus groups runs by generation before and after the correction and serves a separate rescoring analysis. The \milpFormulation{} specifies the nonlinear problem, linearization, and controlled-profile correspondence checks. The \historicalProfiles{} identifies official and available roster sizes. Each link is pinned to a repository commit; \texttt{docs/EXTERNAL\_ARTIFACTS.md} records SHA-256 checksums and the exact URLs.
+The \vTwoBaselines{} provides the corrected own-objective-selected comparison, including 480 runs from each GA condition. The paired analysis uses the 12 projects in which the manager compared recommendations from both GAs. The sensitivity corpus groups runs by generation before and after the correction and serves a separate rescoring analysis. The \milpFormulation{} specifies the nonlinear problem, linearization, and controlled-profile correspondence checks. The \historicalProfiles{} identifies official and available roster sizes. Each link is pinned to a repository commit; \texttt{docs/EXTERNAL\_ARTIFACTS.md} records SHA-256 checksums and the exact URLs.
 
 \subsection{Limits to regeneration and interpretation}
 The source index links the corrected calibration examples, the public crosswalk, the staffing prompt and all three LLM responses. Optional import from the workbook and crosswalk requires \texttt{openpyxl} 3.1.5. Offline analysis of the supplied CSV files needs only Python 3.10 or later. Full regeneration would require unrestricted organizational inputs, individual scalability runs, complete versions of the original evaluator and solver implementations, and execution environments. The LLM archive cannot guarantee identical future outputs.
@@ -424,6 +426,8 @@ The same expert supplied the policy and subsequent judgments. Revalidation is th
 
 \section*{AI-assisted preparation}
 OpenAI Codex assisted document structuring, drafting, language refinement, and consistency checks. Scientific responsibility remains with the authors.
+\small
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
 \bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}

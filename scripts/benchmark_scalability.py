@@ -12,7 +12,7 @@ Experiment design:
   - Changes only the tested team size: k=5, then k=6, then k=7, etc.
   - For each (project, k), runs:
       1) ILP in AE_FULL_EXACT_BINS mode.
-      2) Calibrated GA through Algorithms.GA.engine.py, using the same surrogate.
+      2) Expert-driven GA through Algorithms.GA.engine.py, using the same surrogate.
   - Measures quality (AT, AC, AE), status, gap, and runtime.
 
 Correct interpretation:

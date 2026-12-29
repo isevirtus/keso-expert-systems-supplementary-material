@@ -1,4 +1,6 @@
-"""Optional import of the two public source files. Requires openpyxl 3.1.5."""
+"""Import public evidence for the expert-driven GA (G) and uniform GA (U).
+
+Workbook names are literal source identifiers. Requires openpyxl 3.1.5."""
 import argparse
 import ast
 import csv
