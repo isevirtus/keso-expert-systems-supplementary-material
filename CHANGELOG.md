@@ -1,5 +1,12 @@
 # Changelog
 
+## Expert Systems with Applications edition 2.0.0 — 2026-12-29
+
+- Added the 40-card response projection, 720 run records, optional source importer, Section 5.4 diagnostic, Table 7, and automated recomputation.
+- Corrected the direction of the LLM comparisons, the history of the four omitted historical comparisons, the uniform-GA selection and roster provenance, and the public availability of LLM artifacts.
+- Distinguished the paired subset from the full 16-project comparison, the 960-record sensitivity sample and the solver benchmarks. Added interval and collaboration-scale checks.
+- Updated the supplement PDF, LaTeX, documentation, citation metadata and integrity manifest. All analyses use existing evidence.
+
 ## Expert Systems edition 1.0.0 — 2026-12-06
 
 - Separate repository for the Expert Systems adaptation.
@@ -7,7 +14,7 @@
 - Added article-to-artifact navigation and preserved the previous README as historical documentation.
 - Inherited numerical records and analysis scripts unchanged from previous package 1.3.1 at commit 2d36763a432700490873682f23c4d247e17507d1.
 - No experimental values were changed; V1 and V2 remain separate.
-# Changelog
+# History of the predecessor package
 
 ## 1.3.1 — 2026-11-24
 

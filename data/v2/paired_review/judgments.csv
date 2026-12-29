@@ -1,0 +1,41 @@
+row_id,project_id,comparison_type,team_a_origin,team_b_origin,raw_response,normalized_result,both_teams_acceptable
+R001,P4,Historical,Historical,GA_refined,"A slightly preferable, but both acceptable",Comparator_slight,true
+R002,P9,Uniform_GA,GA_refined,Uniform_GA,A clearly preferable,GA_clear,false
+R003,P12,Historical,Historical,GA_refined,"B slightly preferable, but both acceptable",GA_slight,true
+R004,P9,LLM_response1,LLM_response1,GA_refined,"A slightly preferable, but both acceptable",Comparator_slight,true
+R005,P7,Uniform_GA,Uniform_GA,GA_refined,A clearly preferable,Comparator_clear,false
+R006,P8,Historical,Historical,GA_refined,"B slightly preferable, but both acceptable",GA_slight,true
+R007,P15,Historical,Historical,GA_refined,"A slightly preferable, but both acceptable",Comparator_slight,true
+R008,P8,LLM_response1,GA_refined,LLM_response1,A clearly preferable,GA_clear,false
+R009,P8,Uniform_GA,Uniform_GA,GA_refined,B clearly preferable,GA_clear,false
+R010,P7,Historical,GA_refined,Historical,B clearly preferable,Comparator_clear,false
+R011,P11,LLM_response1,LLM_response1,GA_refined,"B slightly preferable, but both acceptable",GA_slight,true
+R012,P9,Historical,Historical,GA_refined,A clearly preferable,Comparator_clear,false
+R013,P13,Uniform_GA,GA_refined,Uniform_GA,No meaningful preference; either team would be acceptable,Equivalent,true
+R014,P6,Historical,GA_refined,Historical,No meaningful preference; either team would be acceptable,Equivalent,true
+R015,P15,LLM_response1,GA_refined,LLM_response1,"B slightly preferable, but both acceptable",Comparator_slight,true
+R016,P5,LLM_response1,LLM_response1,GA_refined,"A slightly preferable, but both acceptable",Comparator_slight,true
+R017,P14,Historical,GA_refined,Historical,"A slightly preferable, but both acceptable",GA_slight,true
+R018,P5,Uniform_GA,GA_refined,Uniform_GA,B clearly preferable,Comparator_clear,false
+R019,P2,Uniform_GA,Uniform_GA,GA_refined,No meaningful preference; either team would be acceptable,Equivalent,true
+R020,P13,LLM_response1,GA_refined,LLM_response1,"A slightly preferable, but both acceptable",GA_slight,true
+R021,P16,Uniform_GA,GA_refined,Uniform_GA,No meaningful preference; either team would be acceptable,Equivalent,true
+R022,P1,Uniform_GA,Uniform_GA,GA_refined,"B slightly preferable, but both acceptable",GA_slight,true
+R023,P7,LLM_response1,GA_refined,LLM_response1,B clearly preferable,Comparator_clear,false
+R024,P6,LLM_response1,GA_refined,LLM_response1,No meaningful preference; either team would be acceptable,Equivalent,true
+R025,P10,LLM_response1,GA_refined,LLM_response1,"A slightly preferable, but both acceptable",GA_slight,true
+R026,P12,Uniform_GA,GA_refined,Uniform_GA,No meaningful preference; either team would be acceptable,Equivalent,true
+R027,P3,Uniform_GA,GA_refined,Uniform_GA,No meaningful preference; either team would be acceptable,Equivalent,true
+R028,P2,LLM_response1,LLM_response1,GA_refined,"B slightly preferable, but both acceptable",GA_slight,true
+R029,P16,Historical,Historical,GA_refined,A clearly preferable,Comparator_clear,false
+R030,P1,Historical,GA_refined,Historical,No meaningful preference; either team would be acceptable,Equivalent,true
+R031,P15,Uniform_GA,Uniform_GA,GA_refined,"B slightly preferable, but both acceptable",GA_slight,true
+R032,P13,Historical,GA_refined,Historical,"B slightly preferable, but both acceptable",Comparator_slight,true
+R033,P1,LLM_response1,LLM_response1,GA_refined,"B slightly preferable, but both acceptable",GA_slight,true
+R034,P3,LLM_response1,LLM_response1,GA_refined,No meaningful preference; either team would be acceptable,Equivalent,true
+R035,P4,LLM_response1,GA_refined,LLM_response1,"B slightly preferable, but both acceptable",Comparator_slight,true
+R036,P14,LLM_response1,LLM_response1,GA_refined,No meaningful preference; either team would be acceptable,Equivalent,true
+R037,P11,Uniform_GA,GA_refined_or_Uniform_GA_identical_composition,GA_refined_or_Uniform_GA_identical_composition,No meaningful preference; either team would be acceptable,Equivalent,true
+R038,P12,LLM_response1,LLM_response1,GA_refined,"B slightly preferable, but both acceptable",GA_slight,true
+R039,P16,LLM_response1,GA_refined,LLM_response1,"A slightly preferable, but both acceptable",GA_slight,true
+R040,P11,Historical,GA_refined,Historical,"B slightly preferable, but both acceptable",Comparator_slight,true

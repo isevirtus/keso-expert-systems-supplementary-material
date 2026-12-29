@@ -1,0 +1,6 @@
+w,published,first_record,tolerance_1e_12,exact_interval,changed
+1,7,7,7,7,P1 P2 P4 P5 P6 P7 P9 P11 P15
+3,14,14,14,14,P9 P15
+5,16,16,16,16,
+7,15,15,15,15,P16
+9,14,14,14,14,P2 P16

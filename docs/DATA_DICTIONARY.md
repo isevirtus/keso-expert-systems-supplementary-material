@@ -113,25 +113,16 @@ not pool their means.
 | `reported_fit_error` | Recorded calibration error; no more specific metric name is inferred. |
 | `parameter` / `value` / `status` | Reported coefficient and its precision/availability status. |
 
-## Practitioner-revalidation aggregate fields
+## Second practitioner review and Section 5.4
 
-`data/v2/practitioner_revalidation_summary.csv` contains reported aggregate
-counts, not individual comparison-card responses. Blank numeric fields mean
-that the corresponding directional breakdown is unavailable; they must not be
-read as zero.
+Files are in `data/v2/paired_review/` unless indicated otherwise. See [the analysis protocol](PAIRED_REVIEW.md).
 
-| Field | Meaning |
-|---|---|
-| `comparison_condition` | Comparator presented against the refined V2 GA team: LLM, historical team, or uniform-objective GA. |
-| `comparison_cards` | Number of blinded cards retained for the condition. |
-| `refined_ga_preferred` | Cards on which the refined V2 GA team was preferred, when reported. |
-| `comparator_preferred` | Cards on which the comparator was preferred, when reported. |
-| `equivalent` | Cards reported as equivalent, when that three-way breakdown was available. |
-| `both_acceptable` | Cards on which both teams were judged acceptable, whether or not a slight preference remained. |
-| `slight_preference_both_acceptable` | Both-acceptable cards with a slight preference for one team. The public aggregate does not identify its direction. |
-| `no_meaningful_preference_both_acceptable` | Both-acceptable cards with no meaningful preference. |
-| `identical_composition_control` | Equivalence involving identical team composition, retained as a control rather than independent evidence. |
-| `evidence_level` | `reported_aggregate`; row-level cards, order, comments, and timing are not released. |
+- `judgments.csv` uses `row_id` for the blinded card, `project_id` for the pseudonymous project and `comparison_type` for the alternative. `team_a_origin` and `team_b_origin` decode the sides, which are ambiguous for the identical P11 control. `raw_response` preserves the recorded answer. `normalized_result` encodes GA or Comparator plus clear or slight, or Equivalent (no meaningful preference). `both_teams_acceptable` flags explicit acceptance of both.
+- `../practitioner_revalidation_summary.csv` groups by comparator. Two preference columns count all directions including slight ones. The four final fields separate direction by strength. `equivalent` means no meaningful preference. `both_acceptable` sums these responses and all slight preferences. Only a clear preference omits an explicit judgment about both. `identical_composition_control` counts the P11 control once. `evidence_level` indicates recalculation from responses.
+- `runs.csv` is keyed by `project,method,seed`. G is expert-driven, U uniform. `roster_code` identifies equal compositions within a project. Labels are local to this dataset. `size` and `must_ok` preserve size and the recorded coverage check. `own_score` is the selection objective. AT, AC and AE give V2 technology coverage, collaboration and total. `selected_in_source` marks the archived representative, verified against fresh selection.
+- `pairs.csv` links each uniform card to G and U seeds, component and total scores. `delta_min` and `delta_max` subtract U from G for the lower and higher components. `weight_tie_ge_1` is blank without an isolated tie at w ≥ 1. Order codes +1, 0 and −1 denote G above, tied with and below U. Run counts compare each G run with selected U. The last three fields identify the highest V2 value among all U runs, its seed and whether it exceeds selected G. This extra run is never substituted for the displayed U team.
+- `table7.csv` formats the four illustrative pairs. `summary.json` gives directional bounds, accepted-comparison totals, run counts with and without the control, and projects with a feasible counterexample.
+- The separate `evaluator_sensitivity/` outputs `intervals.csv`, `boundary_teams.csv`, `grid_check.csv` and `collaboration_scale.csv` are described in [the sensitivity guide](EVALUATOR_SENSITIVITY.md).
 
 ## V2 scalability input summaries
 

@@ -25,10 +25,10 @@ condition, 91 direct links to the 16 target projects were removed from 78
 profiles. The collaboration graph remained available, so this control mitigates
 specified direct leakage rather than removing all retrospective information.
 
-## Repetition boundary
+The 16 retained teams were reused in the second review. The four historical matches that affected the design came from the discarded run. See [the comparison protocol](PRACTITIONER_REVALIDATION.md).
 
-The prompt and three raw responses were reported as preserved locally but are
-not included in this release. Temporary-chat session identifiers and hidden
-interface configuration are unavailable. Consequently, the package documents
-the retained condition but cannot support exact LLM repetition or measurement
-of across-session uncertainty.
+## Public records and repetition boundary
+
+The companion repository archives the [prompt](https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/54ba0a31d06156d5a64de6048b454a03c302c786/llm_experiment/prompt/prompt_exact.txt), [retained response](https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/54ba0a31d06156d5a64de6048b454a03c302c786/llm_experiment/responses/response_1_raw.txt), [invalid response](https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/54ba0a31d06156d5a64de6048b454a03c302c786/llm_experiment/responses/response_2_raw_invalid.txt), [unused response](https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/54ba0a31d06156d5a64de6048b454a03c302c786/llm_experiment/responses/response_3_raw_unused.txt), and [selection record](https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/54ba0a31d06156d5a64de6048b454a03c302c786/llm_experiment/traceability/response_selection_record.md). The [crosswalk](https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/54ba0a31d06156d5a64de6048b454a03c302c786/llm_experiment/traceability/practitioner_second_round_crosswalk.csv) identifies the 16 LLM cards.
+
+The archive lets readers inspect what was selected. Temporary chat identifiers, hidden service settings and an immutable model build are unavailable. Repeating a prompt need not regenerate the same teams. The judgments concern one retained response.

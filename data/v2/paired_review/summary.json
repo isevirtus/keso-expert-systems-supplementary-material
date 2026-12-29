@@ -1,0 +1,61 @@
+{
+  "additional_feasible_counterexamples": [
+    "P2"
+  ],
+  "both_explicit": 31,
+  "calibrated_runs": {
+    "projects": 12,
+    "projects_with_run_below": 8,
+    "runs": 360,
+    "runs_below": 94
+  },
+  "calibrated_selected_higher": 11,
+  "cards": 40,
+  "excluding_identical_control": {
+    "projects": 11,
+    "projects_with_run_below": 7,
+    "runs": 330,
+    "runs_below": 67
+  },
+  "llm_excluding_reported_display_changes": {
+    "both_explicit": 9,
+    "cards": 11
+  },
+  "run_records": 720,
+  "selected_ties": 1,
+  "weight_diagnostic": {
+    "agrees_at_1": [
+      "P1",
+      "P5",
+      "P8"
+    ],
+    "agrees_at_5": [
+      "P1",
+      "P8",
+      "P9",
+      "P15"
+    ],
+    "directional_pairs": 6,
+    "impossible_at_any_w_ge_1": [
+      "P7"
+    ],
+    "matches_inside": [
+      "P1",
+      "P5",
+      "P8",
+      "P9",
+      "P15"
+    ],
+    "open_interval_for_all_remaining": [
+      1.6177777777777749,
+      1.7874999999999783
+    ],
+    "strict_lower": {
+      "P15": 1.355614973262031,
+      "P9": 1.6177777777777749
+    },
+    "strict_upper": {
+      "P5": 1.7874999999999783
+    }
+  }
+}

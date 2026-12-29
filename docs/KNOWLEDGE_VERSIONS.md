@@ -43,8 +43,7 @@ recalibrated against the **same original six MoSCoW scenarios**, not fitted to
 later pairwise team choices. The reported numerical fitting error increased
 from 0.00170 to 0.00353 while preference-order coverage improved from 13/14 to
 14/14. The released record does not define that error precisely enough to
-rename it MSE, MAE, or another metric. The individual scenarios, 14 relations,
-and calibration outputs are not included; `refinement_summary.csv` records
+rename it MSE, MAE, or another metric. The [corrected calibration artifact](EXTERNAL_ARTIFACTS.md) provides additional context. The local `refinement_summary.csv` records
 aggregate evidence, not executable regression cases.
 
 ## Technical-priority specification

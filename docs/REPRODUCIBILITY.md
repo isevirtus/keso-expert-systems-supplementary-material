@@ -10,8 +10,9 @@ records and checksums, not independent replication of organizational experiments
 |---|---|---|---|
 | RQ1 semantic traceability | V1 core audit; V2 changes separately documented | Eight-construct audit and counts | Inspect six operational traces and two explicit exclusions |
 | RQ1 knowledge refinement | V1 to V2 | Coefficients, change record, 13/14 and 14/14 counts | Inspect aggregate calibration evidence, not rerun it |
-| RQ1 practitioner revalidation | V2 | Reported aggregates for 40 comparison cards | Inspect reported counts and boundaries; no row-level response reproduction |
-| RQ1 aggregation sensitivity | Fixed corrected AT and compressed AC; alternative final weights | 960 score records, 726 distinct project-team combinations, 16 projects | Recompute per-record scores/ranks, project Top-5 overlap, and five weight comparisons |
+| RQ1 practitioner revalidation | V2 | 40 blinded responses | Recompute all directions, preference strengths and explicit acceptability by group |
+| Section 5.4 | V2 retrospective cases | 12 paired judgments and 720 GA runs | Reproduce own-objective selection, Table 7, 720 totals, weight inequalities and run frequencies |
+| RQ1 aggregation sensitivity | Fixed corrected AT and compressed AC; alternative final weights | 960 score records, 726 distinct project-team combinations, 16 projects | Recompute per-record scores/ranks, project Top-5 overlap, five weight comparisons, continuous intervals and a separate AC-scale check |
 | RQ2 pointwise fidelity | V1 | Three aggregates | Inspect errors; no raw training/holdout predictions |
 | RQ2 decision fidelity | V1 | 1,200 candidate-score pairs and summaries | Recompute rankings, overlap, regret and score error |
 | RQ2 runtime | V1 | 100 timings | Recompute condition summaries and ratios |
@@ -55,6 +56,8 @@ All core commands use only the Python standard library:
 python scripts/verify_package.py
 python scripts/analyze_decision_fidelity.py
 python scripts/summarize_v2.py
+python scripts/analyze_review.py --check
+python scripts/weight_intervals.py
 python scripts/analyze_v2_scalability.py
 python scripts/analyze_evaluator_sensitivity.py
 ```
@@ -77,12 +80,9 @@ probability vectors needed for the Brier score.
 
 - Complete, version-matched feature extraction, evaluator, GA and MILP code,
   full-precision parameters and software revisions.
-- Original six elicitation scenarios, 14 preference relations, calibration
-  code and the precise fitting-error definition.
-- Row-level records, blind-card mappings, and response forms for the 40-card
-  V2 practitioner revalidation; the public file contains reported aggregates.
-- The staffing-LLM prompt, sanitized input files, and three raw responses;
-  `LLM_PROVENANCE.md` records only the preserved execution facts.
+- Complete elicitation and calibration pipeline, including the precise fitting-error definition. The corrected examples are linked in [the source index](EXTERNAL_ARTIFACTS.md).
+- Original response forms, display reconstruction and interview context beyond the released second-round crosswalk. All 40 judgments can be analyzed locally.
+- Hidden service configuration needed for exact repetition of the staffing-LLM sessions. The archived prompt and responses are linked in [LLM provenance](LLM_PROVENANCE.md).
 - Approved B0/B1 input manifests and graph construction procedures; the
   additional B1 profiles and edges require an explicit construction record.
 - Individual V2 GA outputs and seed logs: 2,880 runs in the two scalability
@@ -100,10 +100,7 @@ The expert follow-up is a narrative evidence record, not another GA/MILP run
 or an independent-expert validation sample. Original questionnaire responses,
 timestamps, consent records, and private source links are not distributed.
 
-The V2 practitioner-revalidation file contains reported aggregate counts only.
-It does not permit reconstruction of card order, A/B position, project-level
-responses, optional comments, or response timing. See
-[PRACTITIONER_REVALIDATION.md](PRACTITIONER_REVALIDATION.md).
+The second review preserves project, method origins, raw judgments and direction in [the analysis inputs](../data/v2/paired_review/). The P11 sides have the same composition. The source reports no written reasons. [The protocol](PRACTITIONER_REVALIDATION.md) and [reproduction guide](PAIRED_REVIEW.md) distinguish the full review from the 12 paired cases.
 
 Fixed-candidate evaluator-sensitivity inputs and per-project/weight results
 are included with an independent analysis implementation. They reproduce
@@ -112,7 +109,7 @@ The original experiment script is not included. See
 [EVALUATOR_SENSITIVITY.md](EVALUATOR_SENSITIVITY.md) for precision, duplicate
 compositions, record-based Top-5 selection, and tie handling. Aggregation-weight
 sensitivity does not test the saturation peak, missing-history default, or AC
-compression factor.
+compression factor. A separate fixed-pool check reverses the recorded AC rescaling while holding the final weights constant.
 
 For the historical GPT-4o-mini-assisted preparation, exact execution dates,
 access interface, generation settings, and de-identification of every batch
@@ -122,10 +119,7 @@ package does not supply missing prompts, configuration records, or privacy
 approvals. See [EXPERT_FOLLOWUP.md](EXPERT_FOLLOWUP.md) for the separate scope
 of the participant's consent to non-nominal characterization.
 
-The staffing-LLM condition is documented separately in
-[LLM_PROVENANCE.md](LLM_PROVENANCE.md). The prompt and three raw responses were
-reported as preserved locally but are not included. Commit-pinned companion
-artifacts are indexed in [EXTERNAL_ARTIFACTS.md](EXTERNAL_ARTIFACTS.md).
+The staffing-LLM [provenance record](LLM_PROVENANCE.md) links the released prompt and responses. Commit-pinned companion artifacts are indexed in [EXTERNAL_ARTIFACTS.md](EXTERNAL_ARTIFACTS.md).
 
 The V2 script text received for B1 was truncated. It is not included as a
 runnable implementation, and complete-looking B0 excerpts are not substituted

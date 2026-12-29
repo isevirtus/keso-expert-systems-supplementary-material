@@ -104,8 +104,18 @@ preferences independently, or establish downstream team effectiveness.
 
 The sample is generator-conditioned and includes repeated compositions, not
 960 independent observations or a random sample of feasible teams. No
-inferential significance or equivalence test is claimed. The study varies
+inferential significance or equivalence test is claimed. The weight grid varies
 only final aggregation: it does not test the saturation peak, no-history
 default, history-specific floor, AC compression, or the effect of weights on
 new search trajectories. Reproduction starts from component scores and does
 not rerun feature extraction or historical GA executions.
+
+## Continuous weights and collaboration scale (Section 5.1)
+
+Run `python scripts/weight_intervals.py`. Compare `reproduced/intervals/` with [the released outputs](../data/v2/evaluator_sensitivity/). The package verifier checks all four files.
+
+- `intervals.csv` gives the closed interval in each project where at least one original winner at w = 5 remains among the leaders. For every reference winner i and alternative j, require w times the difference of their smaller components to be at least the difference of their larger components in reverse order. Exact fractions of the recorded decimal inputs preserve ties. Intersect the project intervals to obtain approximately [4.69219, 5.09167]. P15 and P16 determine the lower and upper endpoints. Five projects retain a winner for every w ≥ 1.
+- `boundary_teams.csv` reports ties at limiting weights. `grid_check.csv` compares stable record order, tie-tolerant winner sets (1e-12), and the exact intervals at all five grid values.
+- `collaboration_scale.csv` fixes AT and w = 5 and inverts the AC transformation as 2 × AC_final − 0.5. The raw and compressed sets of leaders have no team in common in P1, P4, P9 and P15. The same projects change when restricting the check to 480 GA_corrected records. The comparison uses tolerance 1e-12 and leaves every other V2 rule intact.
+
+These intervals preserve model winners in fixed pools. [Section 5.4](PAIRED_REVIEW.md) instead holds each displayed pair fixed and examines strict human preferences. The two intervals answer different questions.

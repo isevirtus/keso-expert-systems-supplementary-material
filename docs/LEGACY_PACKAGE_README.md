@@ -1,3 +1,5 @@
+> Historical record only. The [ESWA edition](../README.md) supersedes the evidence availability and second-review descriptions below.
+
 # KESO-STFP Replication Package
 
 Supplementary material for **“Knowledge Engineering for Search and Optimization: From Expert Knowledge to Versioned Optimization Models for Software Team Formation.”**

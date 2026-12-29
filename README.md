@@ -1,8 +1,23 @@
-# KESO — Expert Systems supplementary material
+# KESO supplementary material for Expert Systems with Applications
 
-Supplement for **Knowledge Engineering for Search and Optimization: From Expert Knowledge to Executable and Revisable Models**. Expert Systems submission edition **1.0.0**. This label describes the target venue, not acceptance or publication.
+**Knowledge Engineering for Search and Optimization: Tracing Expert Judgments from Objectives to Recommendations**
 
-KESO connects decision scoping, semantic elicitation, problem formalization, executable representations, and search with recurrent validation. It distinguishes the expert-informed optimization problem, its evaluators or solver-ready formulations, and the algorithms that solve it. A Bayesian network, surrogate, GA, or MILP solver is an implementation option, not a mandatory component of KESO.
+ESWA submission edition 2.0.0. The repository name retains the earlier venue for continuity. This edition accompanies a manuscript under preparation.
+
+## Reproduce Section 5.4 and Table 7
+
+How can engineers tell whether to revisit the scoring rule, ask the manager for more information, or investigate the search? We connected the manager's recorded choices to the scores and runs behind the two GA recommendations for each of 12 projects.
+
+Run the following from the repository root with Python 3.10 or newer. The analysis uses the standard library and works offline.
+
+```sh
+python scripts/analyze_review.py --check
+```
+
+- [40 blinded judgments](data/v2/paired_review/judgments.csv) give [the direction and strength of preferences](data/v2/practitioner_revalidation_summary.csv) for all three comparators. Both teams were explicitly acceptable on 31 cards.
+- [720 run records](data/v2/paired_review/runs.csv) cover the 12 GA comparisons, with 30 runs per algorithm per project. [The script](scripts/analyze_review.py) repeats selection under each algorithm's own objective and checks the final V2 calculation for every record.
+- [All 12 pairs](data/v2/paired_review/pairs.csv), [the four cases in Table 7](data/v2/paired_review/table7.csv) and [the summary](data/v2/paired_review/summary.json) show which disagreements a different weight can explain. The weight can reverse P5. In P7 the preferred team trails on both criteria. In 94 of 360 runs the expert-driven GA fell below the selected uniform team's V2 score.
+- [Analysis guide and optional source import](docs/PAIRED_REVIEW.md) covers denominators, tie rules, control exclusions and limits. [Review protocol](docs/PRACTITIONER_REVALIDATION.md) explains exactly which teams the manager saw.
 
 ## Start here
 
@@ -18,7 +33,8 @@ KESO connects decision scoping, semantic elicitation, problem formalization, exe
 |---|---|---|---|
 | Knowledge specification and exclusions | V1–V2 | S1, S2 | `data/keeo_traceability/`, `docs/SEMANTIC_TRACEABILITY.md` |
 | Policy refinement and revalidation | V1–V2 | S2 | `data/v2/refinement_summary.csv`, `data/v2/practitioner_revalidation_summary.csv`, `docs/PRACTITIONER_REVALIDATION.md` |
-| Aggregation sensitivity | V2 | S2 | `data/v2/evaluator_sensitivity/`, `scripts/analyze_evaluator_sensitivity.py` |
+| Second review and Section 5.4 | V2 | S2.4 | [Record-level analysis](docs/PAIRED_REVIEW.md), `scripts/analyze_review.py` |
+| Aggregation sensitivity | V2 | S2 | `data/v2/evaluator_sensitivity/`, `scripts/analyze_evaluator_sensitivity.py`, `scripts/weight_intervals.py` |
 | BN–surrogate fidelity and candidate choices | V1 only | S2 | `data/surrogate/`, `scripts/analyze_decision_fidelity.py` |
 | Equal-call evaluation runtime | V1 only | S2 | `data/surrogate/runtime_raw.csv`, `scripts/verify_package.py` (recomputes and checks condition summaries) |
 | Controlled four-person, 510-candidate benchmark | V2 | S2 | `data/v2/optimization_summary.csv`, `data/v2/runtime_summary.csv` (aggregates) |
@@ -29,12 +45,13 @@ The historical `data/rq3_exact_vs_ga/` and `data/scalability_b0/` directories co
 
 ## Reproduce the released analyses
 
-Python 3 with the standard library is sufficient for the verification and result-analysis scripts below. Run from the repository root, without Python's `-O` option:
+Python 3.10 or newer with the standard library is sufficient for the verification and result-analysis scripts below. Run from the repository root, without Python's `-O` option:
 
 ```bash
 python scripts/verify_package.py
 python scripts/analyze_decision_fidelity.py
 python scripts/analyze_evaluator_sensitivity.py
+python scripts/weight_intervals.py
 python scripts/analyze_v2_scalability.py
 ```
 
@@ -50,12 +67,8 @@ To compile the supplement, use a standard LaTeX distribution with PDFLaTeX and B
 
 ## What can and cannot be reproduced
 
-This is an **analysis-reproduction package**. It supports recomputation from released candidate-score pairs, runtime records, sensitivity inputs, and V2 configuration summaries. It does not provide unrestricted personnel profiles, original elicitation records, the complete version-matched optimization pipeline, individual V2 scalability GA runs, or the staffing-LLM prompt and raw responses. Practitioner judgments and several calibration/baseline results are reported aggregates, not row-level releases. Detailed boundaries appear in Supplement S3 and `docs/REPRODUCIBILITY.md`.
-
-Optimality comparisons distinguish certified optima from time-limited feasible incumbents. Signed differences are preserved. A GA best-of-30 result is a selection statistic, with all 30 runs included in its reported computational budget. V1 approximation results do not validate V2. Neither model scores nor expert preference counts establish actual project outcomes.
+The included scripts recompute published analyses from archived inputs. Full industrial data preparation, the complete historical search pipeline and individual V2 scalability runs remain outside this release. The 12 retrospective GA comparisons, the sensitivity pools and the 12 four-person solver benchmarks answer different questions. Their denominators are separate. See [the reproduction boundaries](docs/REPRODUCIBILITY.md) and [pinned external sources](docs/EXTERNAL_ARTIFACTS.md).
 
 ## Provenance and versioning
 
-This is a separate distribution for the Expert Systems article. Public numerical artifacts and scripts are inherited unchanged from [the previous KESO package](https://github.com/isevirtus/keeo-stfp-replication-package/tree/2d36763a432700490873682f23c4d247e17507d1), release 1.3.1, commit `2d36763a432700490873682f23c4d247e17507d1`. The new edition adds a standalone supplement and reorganizes its entry points; it does not introduce new experiments or turn shared results into independent replications. The [legacy README](docs/LEGACY_PACKAGE_README.md) preserves historical documentation. `MANIFEST.sha256` covers the files distributed in this edition.
-
-See [CITATION.cff](CITATION.cff) for package citation metadata. No article DOI is assigned here. Original data-access and redistribution restrictions remain applicable; no new license is inferred for inherited or externally linked artifacts.
+This edition extends [the earlier supplement](https://github.com/isevirtus/keso-expert-systems-supplementary-material/tree/da2a58d5fab73bf8f8480880df5484390515b5b5) with analyses of existing observations. The original experiments are shared with related work. The new analysis links pre-existing records and does not add participants or search runs. See [the change history](CHANGELOG.md) and [file checksums](MANIFEST.sha256). The [legacy README](docs/LEGACY_PACKAGE_README.md) is retained for historical context only.

@@ -12,22 +12,23 @@
 \newcommand{\KESO}{\textsc{KESO}}
 \newcommand{\replpkg}{\href{https://github.com/isevirtus/keso-expert-systems-supplementary-material}{supplementary material}}
 \newcommand{\vTwoBaselines}{\href{https://github.com/isevirtus/stfp-thesis-replication-package/blob/b517b544c845d37dc5a3f2aa82f33623328e1220/06_baselines_algoritmicos/05_RQ4_Algorithmic_Baselines.xlsx}{V2 baseline workbook}}
-\newcommand{\milpFormulation}{\href{https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/0f35a500da440d6c66f4d1cd1a849f59e296a8e6/STFP_MILP_Formulation.pdf}{mathematical formulation}}
-\newcommand{\historicalProfiles}{\href{https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/0f35a500da440d6c66f4d1cd1a849f59e296a8e6/09_Historical_Profile_Availability.csv}{historical-profile manifest}}
+\newcommand{\milpFormulation}{\href{https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/54ba0a31d06156d5a64de6048b454a03c302c786/STFP_MILP_Formulation.pdf}{mathematical formulation}}
+\newcommand{\historicalProfiles}{\href{https://github.com/Felipeomc/expert-guided-stfp-seip-2027-supplementary-material/blob/54ba0a31d06156d5a64de6048b454a03c302c786/09_Historical_Profile_Availability.csv}{historical-profile manifest}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
 
 
 \title{Supplementary Material: Knowledge Engineering for Search and Optimization}
 \author{Felipe Cunha and coauthors}
-\date{Expert Systems edition, version 1.0.0}
+\date{Expert Systems with Applications, version 2.0.0}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
-This supplement accompanies the article \emph{Knowledge Engineering for Search and Optimization: From Expert Knowledge to Executable and Revisable Models}. Section~S1 specifies the industrial model, inputs, piecewise rules, and execution settings. Section~S2 reports the extended evaluation design, protocols, and results. Section~S3 maps the released artifacts and distinguishes analysis reproduction from regeneration of experiments. V1 and V2 refer to knowledge-policy versions, not merely software versions. The public package preserves their evidence separately.
+This supplement accompanies the article \emph{Knowledge Engineering for Search and Optimization: Tracing Expert Judgments from Objectives to Recommendations}. Section~S1 specifies the industrial model, inputs, piecewise rules, and execution settings. Section~S2 reports the extended evaluation design, protocols, and results. Section~S3 maps the released artifacts and distinguishes analysis reproduction from regeneration of experiments. V1 and V2 refer to knowledge-policy versions, not merely software versions. The public package preserves their evidence separately.
 \tableofcontents
 \newpage
 \section{STFP Model and Execution Details}
 \label{sec:instance}
-The STFP instantiation selects one fixed-size team for a target project using technology coverage and prior collaboration. It follows the \KESO{} lifecycle from scope and semantic elicitation (phases~1--2), through problem specification (phase~3) and executable representations (phase~4), to search and practitioner review (phase~5). The problem specifies feasible teams and their preferred properties; evaluators and mathematical formulations make it executable; the GA and MILP solver search for solutions.
+The industrial study concerned one fixed-size team at a time. The staffing manager identified technology coverage and prior collaboration as the two criteria for comparing teams. We derived the five stages of \KESO{} from this experience. We use them here to organize the scope of the decision, the meaning of each criterion, the mathematical problem, its executable representations and the search. The validation checks connect those stages. Section~\ref{sec:pairs} traces an individual recommendation through several of these checks.
 
 \subsection{Scope, elicitation, and input data}
 \label{sec:stfp-scope}
@@ -153,6 +154,7 @@ RQ & Target/version & Material and unit & Main measures \\
 1 & V2 aggregation sensitivity & 960 existing GA records, 16 projects; fixed V2 $AT$ and $AC$ & Rank correlation, top-list overlap, weight sensitivity \\
 2 & V1 BN--surrogate fidelity & 26,250 generated scenarios; 1,200 teams across six profiles & Score/distribution error, ranks, selections, regret \\
 2 & V1 evaluation cost & Five profiles, four conditions, five rounds; 210 calls/round & Paired execution times \\
+1--3 & Paired diagnosis & 40 responses, 12 GA pairs, 720 run records & Preference directions, final aggregation and feasible alternatives \\
 3 & V2 search and certification & $B_0$: 12 projects at $k=4$ and 84 larger-team configurations; $B_1$: 12 at $k=4$ & Certification, best-of-30 agreement, dispersion, feasibility, runtime \\
 \bottomrule
 \end{tabularx}
@@ -200,15 +202,32 @@ Recalibration reused the original six requirement-priority scenarios and their 1
 \paragraph{Practitioner revalidation of V2}
 The second review examined recommendations generated under the refined policy in 16 retrospective project cases. Requirements were reconstructed from historical members with available profiles: technologies present in all such profiles became Must, those in 50--99\% became Should, and other observed technologies became Could. Missing members were excluded from the denominator. These requirements are retrospective proxies, rather than contemporaneous specifications; the \historicalProfiles{} records official and available roster sizes.
 
-The same expert judged 40 cards concealing method provenance and scores. Each paired a refined calibrated-GA team with an alternative: 16 LLM-generated teams, 12 historical teams, or 12 uniform-GA teams using simple-mean scoring. These alternatives provided contrasting recommendations for policy review. The V2 teams were newly generated; comparator rosters were reused with new blind codes and A/B positions. Four historical comparisons were omitted because their rosters coincided with LLM rosters; the earlier 12-case uniform-GA subset was retained. Each GA's representative was its best valid run among 30 seeds under its own objective, with exact ties resolved by the smallest seed. Refined $AE$ rescored uniform-GA teams only after selection.
+The staffing manager compared 40 pairs without seeing their sources or scores. A newly generated V2 recommendation appeared on each card alongside one of 16 retained LLM teams, 12 historical teams or 12 uniform-GA teams. Each GA selected its best feasible team over 30 seeds using its own objective. The smallest seed broke exact ties. We then applied the V2 scoring rule to the selected uniform teams.
+
+Four historical comparisons (P2, P3, P5 and P10) had been omitted after an earlier, subsequently discarded LLM condition reproduced those rosters. Keeping this omission limited the second review to 40 comparisons. None of the 16 retained LLM teams exactly matched its historical roster. The earlier GA comparison had omitted P4, P6, P10 and P14 because the teams then coincided. The same twelve projects remained in the second review, but correcting the uniform selection rule changed all twelve uniform teams. The second review used fresh blind codes and side assignments, with no reversed repeats.
 
 The LLM teams were generated on 27 August 2026 in three separate temporary ChatGPT Web chats, using the recorded interface label \texttt{GPT-5.6 Sol} with \texttt{High} reasoning mode. The same zero-shot prompt supplied graph-aligned pseudonymized profiles, the collaboration graph, and neutral project requirements with team sizes. It requested feasible teams prioritizing mandatory coverage, then optional coverage and prior collaboration, without GA/MILP outputs or the scoring formula. The predefined first-complete-valid-response rule retained response 1 in full; response 2 had invalid JSON, and valid response 3 was unused. The resulting 16 response-1 teams were used in the second practitioner review and in the separate industrial study's computational comparison (see the publication relationship in the main article); the LLM was not rerun for the practitioner evaluation.
 
 An earlier LLM condition contained nineteen comparison rows: sixteen project-level comparisons and three reversed-order repeats intended as within-participant consistency checks. We excluded this condition in full because its inputs retained direct target-project history that could disclose or reconstruct historical-team membership; consequently, none of its rows contributes to the reported results. For the replacement condition, we removed 91 direct links to the sixteen target projects from 78 of the 510 graph-aligned pseudonymized profiles while retaining the collaboration graph. This control mitigated specified direct leakage rather than removing all retrospective information.
 
-The second-round instrument distinguished clear preference, slight preference with both teams acceptable, and no meaningful preference with either acceptable, using five response categories and an optional open question for reasons.
+The response scale distinguished clear and slight preferences in either direction and allowed the manager to express no meaningful preference. Slight preferences (20 cards) and no meaningful preference (11 cards) explicitly accepted both teams. A clear preference left the alternative's acceptability unspecified. The manager gave no written reasons.
 
-The judgments showed acceptable V2 recommendations alongside continuing disagreement. In 14/16 comparisons with LLM teams, both teams were acceptable: eleven slight preferences and three with no meaningful preference. Historical teams were more often preferred: seven historical preferences, three refined-GA preferences, and two equivalences. Against uniform GA, there were four refined-GA preferences, six equivalences, and two uniform-GA preferences; one equivalence was an identical-composition control. These results describe V2 revalidation, not statistical equivalence or a controlled improvement over V1. Section~\ref{sec:reproduction} discusses reuse of the expert and cases and the changed response instrument.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{V2 GA} & No preference & \multicolumn{2}{c}{Alternative} & Both acceptable\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+Alternative & Clear & Slight & & Slight & Clear & \\
+\midrule
+LLM & 1 & 7 & 3 & 4 & 1 & 14/16\\
+Historical & 0 & 3 & 2 & 4 & 3 & 9/12\\
+Uniform GA & 2 & 2 & 6 & 0 & 2 & 8/12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two rounds differed in the rules, response scale and displayed collaboration summaries. The first display counted pairs with shared projects. The second included only pairs with positive collaboration weights, excluding histories of 14 or more shared projects. Displayed totals changed for five unchanged LLM teams (P1, P4, P10, P15 and P16) and the P1 historical team. The order by displayed total reversed in P4 and P15. Excluding those five LLM cards leaves nine of eleven explicitly accepting both teams. In the P10 LLM card, splitting ESC/POS reduced displayed Could coverage by one on each side. The computational records omitted that item. Its effect on search is unknown. P10 is outside the twelve paired GA cases.
 
 The follow-up questionnaire supported a cautious missing-history default but questioned the collaboration peak and treatment of extensive history. The expert also discussed repeated work by a whole team, whereas the graph represents pairs. No replacement rule was implemented, so these judgments identify further elicitation needs without changing the V2 policy evaluated here.
 
@@ -227,6 +246,8 @@ Because $F_1=M$, the tested values span progressively stronger bottleneck emphas
 The pooled Spearman correlation was 0.984, but within-project correlations averaged 0.874 and ranged from 0.720 to 0.968. Mean top-five overlap was only 3.3125 records, or 66.25\%. Six projects retained all five records; P7 retained one and P9 none. The same top record was selected in seven of 16 projects. Thus, a strong pooled correlation can coexist with different first-ranked candidates within projects. The study did not measure the organizational consequences of those differences.
 
 Nearby tested weights were more stable relative to $F_5$: pooled correlations exceeded 0.9988, and weights 3, 7, and 9 retained its top selection in 14, 15, and 14 projects, respectively. These results support local stability over the tested weights, not optimality of the 5:1 choice. Rankings used average ranks for correlation and stable row order for selection ties, retaining duplicate records. A tie-aware comparison of best composition sets used tolerance $10^{-12}$ only to absorb floating-point noise in the recomputed fixed-candidate scores; it preserved the top-selection counts. The \replpkg{} supplies all component scores and an independent verifier.
+
+For each project we also solved the linear inequalities that keep at least one $F_5$ winner in first place, allowing ties. Across all projects the intervals intersect at approximately $[4.69219,5.09167]$. P15 determines the lower bound and P16 the upper. Five projects retain a winner for all $w\geq 1$. Holding $AT$ and $w=5$ fixed and undoing only the collaboration compression with $2AC_2-0.5$ changes the set of leaders in P1, P4, P9 and P15. In each of those projects the two sets have no team in common at tolerance $10^{-12}$. The same four projects change when we restrict the analysis to the 480 records produced after correction.
 
 RQ1 shows how \KESO{} connects explicit definitions, diagnosed rule changes, practitioner revalidation, and ranking sensitivity. This makes refinement inspectable, including remaining disagreements; it does not establish superiority over other elicitation or preference-learning methods.
 
@@ -333,15 +354,55 @@ All 360 GA runs in $B_1$ were feasible. Together with the 2,520 larger-team runs
 RQ3 supports context-dependent solver choice under a fixed V2 objective: the MILP solver certified most $B_0$ configurations, whereas the GA required less recorded computation in $B_1$ without certifying optimality. This illustrates \KESO{}'s separation of the problem from the search algorithm. The trade-off is configuration-specific: pool construction may affect difficulty, $B_1$ was not crossed with larger teams, and common wall-clock budgets were not tested. The \replpkg{} supplies scores, statuses, dispersion, exceptions, and recomputation scripts.
 
 
+\subsection{Tracing judgments to the two GA recommendations}
+\label{sec:pairs}
+Section~5.4 of the article reuses the twelve second-round cards comparing the expert-driven GA ($G$, calibrated to the manager's preferences) with the uniform GA ($U$). We linked each card to the project and the source of each recommendation. The source authors matched compositions before releasing the crosswalk. Project and method identify the selected runs in the public workbook. There are 30 runs per method per project, or 720 run records. These records may contain repeated teams. The controlled four-person MILP benchmarks concern separate instances.
+
+\paragraph{Checking the implementation}
+For each record we recomputed Equation~\ref{eq:sensitivity} at $w=5$ from the archived technology coverage and prior collaboration scores. All 720 totals agreed within $10^{-12}$. This check covers the last aggregation step. It cannot detect a mistake shared by the recorded component scores and their use in the total. After selection, $G$ scored higher in eleven projects. In P11 the two algorithms selected the same team, and the manager expressed no preference.
+
+\paragraph{Checking the trade-off}
+The manager preferred $G$ on four cards and $U$ on two. We left the other six cards unconstrained because a lack of preference does not require equal scores. For each team $i$, let $m_i$ and $M_i$ be its smaller and larger component scores. For a preference for $G$ we require
+\[
+ w(m_G-m_U)+(M_G-M_U)>0,\qquad w\geq1.
+\]
+For a preference for $U$ we reverse the inequality. We use the recorded decimals in these inequalities and round only for presentation. Table~\ref{tab:diagnosis} gives the four cases in the article's Table~7.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Scores on fixed recommendations. The manager's preference appears beside the card identifier. $AT$ measures technology coverage and $AC$ measures prior collaboration.}
+\label{tab:diagnosis}
+\begin{tabular}{@{}llcrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Expert-driven GA} & \multicolumn{3}{c}{Uniform GA}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Case & Card & Choice & $AT$ & $AC$ & $F_5$ & $AT$ & $AC$ & $F_5$\\
+\midrule
+P5 & R018 & U & 0.62354 & 0.66667 & 0.63073 & 0.61422 & 0.68333 & 0.62574\\
+P7 & R005 & U & 0.62726 & 0.66000 & 0.63272 & 0.61733 & 0.63000 & 0.61944\\
+P9 & R002 & G & 0.46016 & 0.59333 & 0.48236 & 0.41071 & 0.67333 & 0.45448\\
+P15 & R031 & G & 0.45949 & 0.57000 & 0.47791 & 0.36359 & 0.70000 & 0.41966\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model reproduces four of six directions at $w=5$ and three at $w=1$. Reducing $w$ below approximately 1.78750 reproduces the preference in P5. Retaining the manager's choices in P9 and P15 requires values above approximately 1.61778 and 1.35561, respectively. The open interval $(1.61778,1.78750)$ therefore accommodates five directions, with endpoints rounded here. In P7 the manager preferred $U$ even though $G$ led on both criteria. No weight in this family can reverse that ordering. The next step would be to ask which consideration mattered. The responses establish neither a reason for the choice nor a replacement weight. This test concerns strict preferences on fixed pairs, whereas the closed interval in Section~S2.1 concerns winners in larger candidate pools.
+
+\paragraph{Checking the search}
+The selected $U$ team is a known feasible option. In eight projects, at least one $G$ run fell below its V2 score. This happened in 94 of 360 runs, including 12 of 30 in P5 and 11 of 30 in P7. Excluding the identical-composition control leaves 67 of 330 runs across seven of eleven projects. Each single run faces a team selected over thirty runs. The counts do not measure comparative performance under equal budgets.
+
+P2 illustrates why even the best recorded $G$ team may fall short. Its score was 0.471248. The manager saw the uniform team's own-objective winner (seed 2, V2 score 0.445913). Another feasible uniform run (seed 27) scored 0.472861 under V2. This unshown alternative establishes that the best $G$ score was below the achievable maximum without establishing the maximum itself.
+
 \section{Artifact Map and Reproduction Boundaries}
 \label{sec:reproduction}
-The public package is an analysis-reproduction package, not a complete end-to-end execution environment. It includes de-identified derived results and standard-library Python scripts. Original personnel profiles, collaboration graphs, and elicitation records are restricted or outside the public release. The new Expert Systems edition reorganizes the presentation while preserving the numerical files inherited from release 1.3.1 of the earlier package. This packaging change does not create new experimental evidence.
+The ESWA edition uses the existing experiments to test whether the same records can help distinguish disagreements with the model, errors in final aggregation and limits of a particular search. The public package provides derived inputs and scripts for those analyses. Its 40 judgments come from one manager.
 
 \subsection{Evidence-to-artifact map}
 The repository README gives runnable commands and links for each analysis. The principal directories are:
 \begin{itemize}
 \item \texttt{data/keeo\_traceability/}: semantic audit and summary for eight constructs. The historical directory name is retained for compatibility; the method is KESO.
-\item \texttt{data/v2/}: refinement and practitioner aggregates, parameters, controlled-baseline summaries, and separate scalability directories for 510 and 1,000 candidates.
+\item \texttt{data/v2/}: refinement records and recalculated review summaries, parameters, controlled-baseline summaries, and separate scalability directories for 510 and 1,000 candidates.
+\item \texttt{data/v2/paired\_review/}: 40 responses, 720 GA run records, twelve selected pairs, the four illustrative cases and diagnostic summaries. Use the two CSV inputs with \texttt{analyze\_review.py} to regenerate the results.
 \item \texttt{data/v2/evaluator\_sensitivity/}: 960 fixed-candidate records and derived ranking, overlap, and weight-sensitivity summaries.
 \item \texttt{data/surrogate/}: V1 candidate-score pairs, fidelity summaries, and 100 raw runtime measurements. Generated holdout and distributional errors are aggregate releases, not raw prediction pairs.
 \item \texttt{data/rq3\_exact\_vs\_ga/} and \texttt{data/scalability\_b0/}: historical V1 search evidence, retained for lineage and explicitly excluded from the article's V2 optimizer results.
@@ -349,13 +410,13 @@ The repository README gives runnable commands and links for each analysis. The p
 \item \texttt{docs/}: data dictionary, knowledge versions, semantic traces, environment records, practitioner and LLM provenance, and commit-pinned external artifacts.
 \end{itemize}
 
-Running \texttt{python scripts/verify\_package.py} checks record counts, comparison conventions, signed differences, canonical values, de-identification checks, and file hashes, and recomputes the V1 runtime condition summaries. Separate scripts regenerate decision-fidelity measures, fixed-candidate V2 sensitivity results, and solver-status-aware scalability summaries. The README identifies output directories and dependencies. Hashes check integrity, not the validity of the original data collection.
+Running \texttt{python scripts/verify\_package.py} rebuilds the paired analysis and continuous weight intervals, checks record counts, comparison conventions, signed differences, canonical values, de-identification checks, and file hashes, and recomputes the V1 runtime condition summaries. Separate scripts regenerate decision-fidelity measures, fixed-candidate V2 sensitivity results, and solver-status-aware scalability summaries. The README identifies output directories and dependencies. Hashes check integrity, not the validity of the original data collection.
 
 \subsection{External artifacts}
-The \vTwoBaselines{} provides the corrected own-objective-selected comparison, including 480 runs from each GA condition. These records are distinct from the sensitivity corpus, which retains all candidate records for rescoring. The \milpFormulation{} specifies the nonlinear problem, linearization, and controlled-profile correspondence checks. The \historicalProfiles{} identifies official and available roster sizes. Each link is pinned to a repository commit; \texttt{docs/EXTERNAL\_ARTIFACTS.md} records SHA-256 checksums and the exact URLs.
+The \vTwoBaselines{} provides the corrected own-objective-selected comparison, including 480 runs from each GA condition. The paired analysis uses the 12 projects with a uniform comparison. The sensitivity corpus groups runs by generation before and after the correction and serves a separate rescoring analysis. The \milpFormulation{} specifies the nonlinear problem, linearization, and controlled-profile correspondence checks. The \historicalProfiles{} identifies official and available roster sizes. Each link is pinned to a repository commit; \texttt{docs/EXTERNAL\_ARTIFACTS.md} records SHA-256 checksums and the exact URLs.
 
 \subsection{Limits to regeneration and interpretation}
-Individual V2 scalability runs, original calibration cases, complete version-matched evaluator and solver implementations, and unrestricted organizational inputs are not released. The 40-card practitioner review is represented by aggregate counts; its row-level judgments are not reproduced by the verification scripts. The staffing-LLM prompt and three raw responses were retained locally but are absent from the public workbook. Complete regeneration also requires numerical boundary parameters, input-pool construction and graph manifests, and environment locks.
+The source index links the corrected calibration examples, the public crosswalk, the staffing prompt and all three LLM responses. Optional import from the workbook and crosswalk requires \texttt{openpyxl} 3.1.5. Offline analysis of the supplied CSV files needs only Python 3.10 or later. Full regeneration would require unrestricted organizational inputs, individual scalability runs, complete versions of the original evaluator and solver implementations, and execution environments. The LLM archive cannot guarantee identical future outputs.
 
 Historical profiles are incomplete in 12 of 16 retrospective cases, including all historical comparators in the second round. Their scores use available members, whereas generated teams retain official team sizes. Reconstructed requirements and unequal effective roster sizes limit common-score comparisons. An earlier LLM condition with direct historical-membership leakage is excluded from the reported results. The retained condition removed direct target-project links but kept historical information in the collaboration graph.
 
