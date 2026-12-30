@@ -2,7 +2,18 @@
 
 **Knowledge Engineering for Search and Optimization: Tracing Expert Judgments from Objectives to Recommendations**
 
-ESWA submission edition 2.0.1. The repository name retains the earlier venue for continuity. This edition accompanies a manuscript under preparation.
+ESWA submission edition 2.1.0. This edition accompanies a manuscript under preparation.
+
+## From expert judgments to checks on recommendations
+
+The design question concerns how to build an optimization model with experts and reuse their judgments when reviewing its rules, implementation and recommendations. The three empirical questions examine different parts of that process. Read [the supplement](supplement/supplement.pdf) for the six calibration cases in S1 and the evaluation in S2.
+
+Run `python scripts/check_design.py --check` to verify the following results offline. Without `--check` the script prints [all derived checks](data/v2/calibration/design_checks.json). Use Python 3.10 or later from this directory.
+
+- **RQ1.** Refit both coverage rules on the [same six examples](data/v2/calibration/examples.csv). V1 and V2 reproduce 13 and 14 of 14 strict preferences. Neither reproduces the tie. The mean squared error on the encoded ranks increases. On the separate GA comparisons, V2 agrees with four of six directional preferences. The other six responses give no direction. The 31 of 40 count refers to both teams being acceptable across all comparator groups.
+- **RQ2.** The [V1 fidelity and runtime records](data/surrogate/) compare an arithmetic approximation with a Bayesian network. The commands below cover these separate analyses.
+- **RQ3.** The V2 runtime comparison for teams of eight retains P10. Omitting that case from both methods reverses the comparison of means. The available records do not explain the solver overrun.
+- **Design synthesis.** The weights fitting five preferences change the leader in P1, P5, P9 and P15 throughout the open interval in [the paired analysis](docs/PAIRED_REVIEW.md). This check rescores archived candidates. It does not predict what a new search would return.
 
 ## Reproduce Section 5.4 and Table 7
 
@@ -34,6 +45,7 @@ python scripts/analyze_review.py --check
 | Article evidence | Policy | Supplement | Released artifacts |
 |---|---|---|---|
 | Knowledge specification and exclusions | V1–V2 | S1, S2 | `data/keeo_traceability/`, `docs/SEMANTIC_TRACEABILITY.md` |
+| Calibration and design checks | V1 and V2 | S1, S2 | `data/v2/calibration/`, `scripts/check_design.py` |
 | Policy refinement and revalidation | V1–V2 | S2 | `data/v2/refinement_summary.csv`, `data/v2/practitioner_revalidation_summary.csv`, `docs/PRACTITIONER_REVALIDATION.md` |
 | Second review and Section 5.4 | V2 | S2.4 | [Record-level analysis](docs/PAIRED_REVIEW.md), `scripts/analyze_review.py` |
 | Aggregation sensitivity | V2 | S2 | `data/v2/evaluator_sensitivity/`, `scripts/analyze_evaluator_sensitivity.py`, `scripts/weight_intervals.py` |
@@ -51,6 +63,7 @@ Python 3.10 or newer with the standard library is sufficient for the verificatio
 
 ```bash
 python scripts/verify_package.py
+python scripts/check_design.py --check
 python scripts/analyze_decision_fidelity.py
 python scripts/analyze_evaluator_sensitivity.py
 python scripts/weight_intervals.py

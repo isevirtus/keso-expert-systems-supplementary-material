@@ -1,5 +1,12 @@
 # Changelog
 
+## Expert Systems with Applications edition 2.1.0 — 2026-12-30
+
+- Add the six calibration inputs, a reproducible refit and separate counts for the strict preferences and the tie. Correct the recorded intercept and retain the unknown floor.
+- Distinguish acceptance, directional agreement and sensitivity. Check P7 across three alternatives and identify projects whose leaders change throughout the five-preference interval.
+- Retain P10 and add a matched sensitivity analysis for both methods. Document B1 construction and the reported environment.
+- Align the supplement with the central design question and three empirical questions. Keep the original experimental observations unchanged.
+
 ## Expert Systems with Applications edition 2.0.1 — 2026-12-29
 
 - Applied the article's terms **expert-driven GA** and **uniform GA** to the supplement, review guides and script descriptions. V1 and V2 identify versions of the scoring rules.

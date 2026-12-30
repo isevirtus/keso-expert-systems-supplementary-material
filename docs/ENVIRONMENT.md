@@ -1,10 +1,6 @@
 # Experimental environments
 
-The earlier study records describe two machines and version-specific software
-environments. Prior V1 and V2 optimization runs used the same reported hardware
-but different software versions. Hardware for the newly supplied V2 scalability
-executions, especially B1, must be confirmed from their execution manifests. Runtime values must not be compared across versions or machines as
-if they were paired measurements.
+V1 and V2 experiments used different software environments. Timing comparisons are descriptive within each experiment. The study-level record below does not establish identical conditions across individual runs.
 
 ## V1 surrogate-versus-BN benchmark (RQ2)
 
@@ -69,10 +65,6 @@ The complete B0 runner constructs seeds 1–30 for a 30-run invocation. The
 configuration summaries preserve each best seed but not all per-run seeds.
 B1's truncated runner is not sufficient for independent end-to-end verification.
 
-No new hardware or pinned environment manifest accompanies these configuration
-records. Do not silently assign the prior machine/software record to B1, or
-infer a hardware-controlled cross-pool speedup. The package reports computation
-times descriptively. The nominal limit and recorded duration differ: B1
-invocations are 2.33–9.43 s above the limit, and B0 P10/k=8 is 14,390.14 s.
+The reported V2 environment comprised Windows 11, an Intel Core i5-1334U, 8 GB RAM, Python 3.12.14 and Gurobi 13.0.3. The configuration summaries lack per-run environment locks. They do not support a hardware-controlled estimate of the effect of pool size. The recorded B1 times exceed the nominal limit by 2.33–9.43 s. B0 P10 at k=8 took 14,390.14 s.
 See [V2_SCALABILITY.md](V2_SCALABILITY.md) for the unchanged observations and
 comparison rules.

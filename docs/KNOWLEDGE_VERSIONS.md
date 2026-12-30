@@ -38,13 +38,11 @@ fidelity and optimizer solution quality are distinct questions.
 | AT priority composition and Must redundancy | In V1, increasing Should coverage reduced the Could contribution through a `(1 - cS)` interaction | Independent Must-gated Should and Could terms; distinguish Must redundancy at two and three members; retain four-member redundancy with zero weight | Coverage specification, feature calculation, evaluator, GA fitness, MILP formulation, recommendation explanations | Same six elicited scenarios: 13/14 orderings in V1, 14/14 in V2; nonnegative coefficients support coordinatewise monotonicity |
 | AC operational scale | AC spanned a broader observed range than AT and could introduce implicit weighting in AE | `AC_V2 = 0.5 + 0.5 * (AC_V1 - 0.5)` | AC transformation, evaluator, MILP coefficients and bounds, reported score decomposition | Order-preserving global transformation, unchanged center, half the original distances; V2 optimization re-evaluation |
 
-Concrete-team review provided diagnostic evidence. The AT coefficients were
-recalibrated against the **same original six MoSCoW scenarios**, not fitted to
-later pairwise team choices. The reported numerical fitting error increased
-from 0.00170 to 0.00353 while preference-order coverage improved from 13/14 to
-14/14. The released record does not define that error precisely enough to
-rename it MSE, MAE, or another metric. The [corrected calibration artifact](EXTERNAL_ARTIFACTS.md) provides additional context. The local `refinement_summary.csv` records
-aggregate evidence, not executable regression cases.
+The manager ordered six examples. The numerical distances are a modeling choice. Each target is `(8-rank)/7`, retaining the labels 1, 2, 4, 5, 5, 8. The [source index](EXTERNAL_ARTIFACTS.md) links the calibration record. In the [released examples](../data/v2/calibration/examples.csv), C1 through C6 are local identifiers in that order. The new regression checks use these cases. The original `refinement_summary.csv` remains an aggregate record.
+
+Let M, S and C indicate positive counts and let Rj indicate a Must count of at least j. The V1 reconstruction fits `(1, M, R2, M*S, M*C*(1-S))` by nonnegative least squares. Coefficients rounded to six decimals reproduce the V1 records. V2 uses `(1, M, R2, R3, R4, M*S, M*C)` and additionally requires the Should coefficient to be at least the Could coefficient. The fitted V2 coefficients are `(0, 0, 75/182, 47/182, 0, 3/13, 3/13)`. The comparison of selected teams did not supply targets.
+
+Run `python scripts/check_design.py --check`. The recomputed mean squared errors are 0.00170 and 0.00353. V1 and V2 reproduce 13 and 14 of 14 strict judgments respectively. Neither reproduces the tie between C4 and C5. The same six cases informed the fit and this check.
 
 ## Technical-priority specification
 
@@ -67,12 +65,10 @@ Clamping preserves nondecreasing order. This is a property of the stated
 formula, not an empirical test of the missing original implementation.
 
 An additional multiplier `max(eta, cM)` applies when Must requirements exist.
-The intercept `b`, the floor `eta`, full-precision parameters, single-priority
-branch, and empty-requirement conventions must be obtained with the original
-V2 implementation before claiming an end-to-end reproduction. Blank parameter
-values in `data/v2/parameters.csv` mean unavailable, never zero.
+The fitted intercept `b` is zero. The floor `eta` is unavailable and stays blank. It cannot change the full-Must branch because cM equals one there. S1 describes the single-priority branch and the symbolic neutral value for a dimension without requirements. Recreating every boundary case would require the original implementation conventions.
 
 ## Collaboration scale and unchanged rules
+The cutoffs 0.2, 0.4, 0.6 and 0.8 belong to the higher bin. The final interval includes 1. A pair with zero shared projects (0.30) and one with one shared project (0.25) both have centroid 0.3 before compression.
 
 The global AC transformation maps ordinal centroids
 `(0.1, 0.3, 0.5, 0.7, 0.9)` to `(0.3, 0.4, 0.5, 0.6, 0.7)`.

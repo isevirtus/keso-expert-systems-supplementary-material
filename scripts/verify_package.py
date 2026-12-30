@@ -16,7 +16,7 @@ from generate_manifest import release_files
 from summarize_v2 import load_and_validate
 from analyze_v2_scalability import analyze
 from analyze_evaluator_sensitivity import verify as verify_evaluator_sensitivity
-
+from check_design import verify as verify_design
 
 ROOT = Path(__file__).resolve().parents[1]
 TOLERANCE = 1e-5
@@ -138,7 +138,7 @@ def verify_v2() -> None:
     close(float(runtime[0]["ga_mean_time_per_run_s"]), 9.21)
     assert int(runtime[0]["ga_runs_per_project"]) == 30
     parameters = {row["parameter"]: row for row in rows("data/v2/parameters.csv")}
-    assert parameters["b"]["value"] == parameters["eta"]["value"] == ""
+    assert parameters["b"]["value"] == "0" and parameters["eta"]["value"] == ""
     for name in ("w_covM", "w_red2M", "w_red3M", "w_red4M", "w_should", "w_could"):
         assert float(parameters[name]["value"]) >= 0
     assert float(parameters["w_should"]["value"]) >= float(parameters["w_could"]["value"])
@@ -250,6 +250,7 @@ def main() -> None:
     if sys.flags.optimize:
         raise SystemExit("Run verification without -O: assertions must be enabled.")
     verify_manifest()
+    verify_design()
     verify_surrogate()
     verify_traceability()
     verify_rq3()

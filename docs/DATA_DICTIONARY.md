@@ -108,9 +108,9 @@ not pool their means.
 | `mean_relative_gap_pct` / `max_relative_gap_pct` | Gaps to certified optima for the reported B0 k=4 baseline only. |
 | `max_relative_gap_project` | De-identified baseline project with greatest reported relative gap. |
 | `milp_mean_time_per_project_s` / `ga_mean_time_per_run_s` | Baseline timing aggregates; single-run GA time is not the best-of-30 cost. |
-| `original_elicitation_scenarios` / `preference_relations` | Six original scenarios, 14 preference relations; individual cases not released. |
+| `original_elicitation_scenarios` / `preference_relations` | Six original examples, 14 strict preferences and one tie. See [the calibration cases](../data/v2/calibration/examples.csv). |
 | `satisfied_preference_relations` | 13 for V1 and 14 for V2. |
-| `reported_fit_error` | Recorded calibration error; no more specific metric name is inferred. |
+| `reported_fit_error` | Archived aggregate. The independent six-case mean squared errors reproduce both rounded values. |
 | `parameter` / `value` / `status` | Reported coefficient and its precision/availability status. |
 
 ## Algorithm names and archived identifiers
@@ -222,3 +222,9 @@ corpus, not the 12-project exact/scalability instances.
 
 Scope, numerical extraction, summary metrics, and reproducibility boundaries
 are specified in [EVALUATOR_SENSITIVITY.md](EVALUATOR_SENSITIVITY.md).
+
+## Calibration and linked checks
+
+`data/v2/calibration/examples.csv` stores the original six examples in rank order. The folder groups both versions because V2 reused the V1 examples. `case` is a local label. `must_count`, `should_count` and `could_count` count the developers covering each technology. `rank` is the retained rank label and `target` is the researchers' numerical encoding. `v1_recorded` and `v2_recorded` are the archived scores. See [knowledge versions](KNOWLEDGE_VERSIONS.md) for the two feature maps.
+
+`design_checks.json` records the refits, predictions, errors, strict agreements and reproduced ties. `reviewed_pairs` covers the direction of each GA comparison and the P7 cards. `interval_evidence` lists weight-5 leaders, leaders retained at both endpoints and rival witnesses. `changed` lists projects without a retained leader. `k8_seconds` contains matched means in seconds with and without P10. See `scripts/check_design.py` to regenerate the results.

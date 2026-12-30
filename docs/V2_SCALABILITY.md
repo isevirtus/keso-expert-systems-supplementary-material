@@ -8,10 +8,7 @@
 | B1 candidate-pool | 1,000 | 4 | 12 | 360 |
 
 Both use project labels P1–P12, the refined V2 evaluator and a compatible MILP.
-B1 is an enlarged experimental pool, not evidence of a 1,000-person deployed
-workforce. The construction of its additional profiles and edges remains an
-end-to-end reproduction requirement. This is not a full factorial experiment:
-large teams on B1 were not tested.
+B1 extends B0 with 490 synthetic profiles using seed 42. The expansion aimed to preserve edge density and the weight distribution. The two graphs contain 9,685 and 37,272 edges respectively. Reconstruction would require the original inputs and generator. The study tested only four-person teams on B1.
 
 The separate B0 k=4 baseline remains in `optimization_summary.csv` as reported
 aggregate evidence. It is not reverified by the new B0 sheet, which starts at k=5.
@@ -50,8 +47,9 @@ B1 mean MILP duration is 7,206.0392 s (range 7,202.33–7,209.43 s).
 GA mean duration is 9.2057 s per run and 276.1696 s per 30 runs.
 The ratio of mean recorded MILP duration to mean GA total is 26.0928.
 It is descriptive, not a controlled speedup or equal-time quality comparison.
-No causal cross-pool runtime estimate is made; hardware and execution controls
-for the new runs must be confirmed from their environment records.
+See [the reported V2 environment](ENVIRONMENT.md) for the distinction between study-level settings and individual execution records.
+
+For eight-person teams the solver finished sooner in nine of twelve cases. All 12 contribute to the primary means of 1,505.28 s for the MILP solver and 512.01 s for 30 GA runs. Excluding P10 from both methods yields 333.93 s and 519.50 s respectively. The paired sensitivity analysis does not explain the overrun. Recompute it with `python scripts/check_design.py --check`.
 
 B0 P10/k=8 has recorded duration **14,390.14 s**. The source timing is retained.
 It exceeds the nominal limit and needs execution-log review; no cause is

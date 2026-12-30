@@ -1,0 +1,267 @@
+{
+  "calibration": {
+    "v1": {
+      "refit": {
+        "b": "0",
+        "Must": "1/14",
+        "R2": "3/7",
+        "Must_Should": "5/14",
+        "Must_Could_uncovered_Should": "1/2"
+      },
+      "predictions": [
+        1.0,
+        0.857143,
+        0.5,
+        0.428572,
+        0.5,
+        0.0
+      ],
+      "mse": 0.0017006802721666666,
+      "strict_agreements": 13,
+      "strict_pairs": 14,
+      "ties_reproduced": 0
+    },
+    "v2": {
+      "refit": {
+        "b": "0",
+        "Must": "0",
+        "R2": "75/182",
+        "R3": "47/182",
+        "R4": "0",
+        "Could": "3/13",
+        "Should_minus_Could": "0"
+      },
+      "predictions": [
+        0.9010989010989011,
+        0.8736263736263736,
+        0.6703296703296703,
+        0.46153846153846156,
+        0.41208791208791207,
+        0.0
+      ],
+      "mse": 0.003532182103610675,
+      "strict_agreements": 14,
+      "strict_pairs": 14,
+      "ties_reproduced": 0
+    }
+  },
+  "reviewed_pairs": {
+    "acceptable": 31,
+    "directions": {
+      "P9": "GA_clear",
+      "P7": "Comparator_clear",
+      "P8": "GA_clear",
+      "P13": "Equivalent",
+      "P5": "Comparator_clear",
+      "P2": "Equivalent",
+      "P16": "Equivalent",
+      "P1": "GA_slight",
+      "P12": "Equivalent",
+      "P3": "Equivalent",
+      "P15": "GA_slight",
+      "P11": "Equivalent"
+    },
+    "matched": {
+      "5": [
+        "P1",
+        "P8",
+        "P9",
+        "P15"
+      ],
+      "1": [
+        "P1",
+        "P5",
+        "P8"
+      ]
+    },
+    "omitted_as_impossible": [
+      "P7"
+    ],
+    "open_interval": [
+      1.6177777777777749,
+      1.7874999999999783
+    ],
+    "shortfalls": 94,
+    "P7": {
+      "R005": [
+        "Uniform_GA",
+        "Comparator_clear"
+      ],
+      "R010": [
+        "Historical",
+        "Comparator_clear"
+      ],
+      "R023": [
+        "LLM_response1",
+        "Comparator_clear"
+      ]
+    },
+    "clear_for_alternative": 6
+  },
+  "interval_evidence": {
+    "P1": {
+      "initial": [
+        "P1-T032"
+      ],
+      "retained": [],
+      "rivals_beating_initial_at_both_bounds": {
+        "P1-T032": "P1-T031"
+      }
+    },
+    "P2": {
+      "initial": [
+        "P2-T034"
+      ],
+      "retained": [
+        "P2-T034"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P3": {
+      "initial": [
+        "P3-T001"
+      ],
+      "retained": [
+        "P3-T001"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P4": {
+      "initial": [
+        "P4-T004"
+      ],
+      "retained": [
+        "P4-T004"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P5": {
+      "initial": [
+        "P5-T034"
+      ],
+      "retained": [],
+      "rivals_beating_initial_at_both_bounds": {
+        "P5-T034": "P5-T022"
+      }
+    },
+    "P6": {
+      "initial": [
+        "P6-T052"
+      ],
+      "retained": [
+        "P6-T052"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P7": {
+      "initial": [
+        "P7-T024"
+      ],
+      "retained": [
+        "P7-T024"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P8": {
+      "initial": [
+        "P8-T026"
+      ],
+      "retained": [
+        "P8-T026"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P9": {
+      "initial": [
+        "P9-T030"
+      ],
+      "retained": [],
+      "rivals_beating_initial_at_both_bounds": {
+        "P9-T030": "P9-T035"
+      }
+    },
+    "P10": {
+      "initial": [
+        "P10-T007"
+      ],
+      "retained": [
+        "P10-T007"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P11": {
+      "initial": [
+        "P11-T031",
+        "P11-T034"
+      ],
+      "retained": [
+        "P11-T031",
+        "P11-T034"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P12": {
+      "initial": [
+        "P12-T016"
+      ],
+      "retained": [
+        "P12-T016"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P13": {
+      "initial": [
+        "P13-T001"
+      ],
+      "retained": [
+        "P13-T001"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P14": {
+      "initial": [
+        "P14-T001"
+      ],
+      "retained": [
+        "P14-T001"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    },
+    "P15": {
+      "initial": [
+        "P15-T045"
+      ],
+      "retained": [],
+      "rivals_beating_initial_at_both_bounds": {
+        "P15-T045": "P15-T029"
+      }
+    },
+    "P16": {
+      "initial": [
+        "P16-T031"
+      ],
+      "retained": [
+        "P16-T031"
+      ],
+      "rivals_beating_initial_at_both_bounds": {}
+    }
+  },
+  "changed": [
+    "P1",
+    "P5",
+    "P9",
+    "P15"
+  ],
+  "k8_seconds": {
+    "primary": {
+      "n": 12,
+      "milp_time_s": 1505.283333,
+      "ga_total_time_s": 512.007673
+    },
+    "sensitivity_without_P10": {
+      "n": 11,
+      "milp_time_s": 333.932727,
+      "ga_total_time_s": 519.497154
+    }
+  }
+}
